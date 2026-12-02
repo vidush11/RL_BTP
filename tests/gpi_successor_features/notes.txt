@@ -1,0 +1,249 @@
+========================================================================
+ GPI with successor features: 19-demon Horde, 3M steps
+========================================================================
+
+QUESTION
+  If the Horde also learns, off-policy, how much of each reward (light, spin, avoid, velocity, bump)
+  every control policy collects (successor features), can a new task (a weighted sum of those rewards)
+  be solved with no new training by GPI: act by the best action under any of the policies?
+  Does that beat using one learned policy alone, and beat adding the control demons' own values?
+
+ANSWER
+  Yes, on all three tasks, with no extra training. GPI earns the most task reward per step on every task:
+    seek light safely     GPI 0.411 vs 0.238 for the best other (seek alone)   +73%
+    hide from the light   GPI 0.789 vs 0.771 (avoid alone)                     +2.3%
+    move fast safely      GPI 0.846 vs 0.808 (avoid alone)                     +4.7%
+  The big win is where the task mixes rewards no single policy serves: seek-light bumps a lot
+  (0.181/step), GPI keeps 69% of its light while bumping almost never (0.001/step).
+  Adding the 12 successor demons did not change how the original 7 demons learn (checked, below).
+
+------------------------------------------------------------------------
+SETUP
+------------------------------------------------------------------------
+  Date          2026-11-14, training 12:52 - 14:52, gpi.py 14:52 - 14:54, run in ../code2-runs/gpi
+  Code          repo HEAD daf210e + main.py SF_EVERY 250_000 -> 25_000 (uncommitted at run time)
+  Demons        19 in demons.py: the original 7 (4 prediction, 3 control: seek-light, spin, avoid) plus
+                12 successor demons "<policy> | <reward>": key follow = index of the control demon
+                whose policy they evaluate (4 seek, 5 spin, 6 avoid). All 12: greedy (softmax tau 0.1)
+                target, gamma 0.95, lambda 0.3, alpha 0.1, beta 0.01, same as the control demons.
+  Rewards       light    obs[LIGHT_FL] + obs[LIGHT_FR]
+                spin     |ANG_VEL| / 3
+                avoid    1 - max IR - BUMP
+                velocity VEL (signed: forward +, reverse -)
+                bump     BUMP
+                Each policy's own reward is its control demon's q, so gpi.VALUE is a 3 x 5 table of
+                demon indices (row = policy followed, column = reward).
+  Training      GQ(lambda), trace min(1, rho), sticky-random behaviour STICK 0.8, 3M steps, SEED 0,
+                from scratch in one go (no resume).
+  Training eval every 25k (main.evaluate): prediction demons on 25 visited states, successor demons on
+                5 states (SF_N), MC return over 400 steps; control demons on EVAL_STARTS (100 x 250 steps).
+  GPI eval      gpi.py on the 3M checkpoint, learning off. Same 100 EVAL_STARTS x 250 steps; each policy
+                gets the same noise (rng seed 0, Robot seed 0). Actions are argmax (not softmax):
+                  random         uniform action
+                  X alone        argmax q[X] for seek / spin / avoid
+                  local demons   argmax sum_k w_k q[control demon k], only light/spin/avoid weights
+                                 (no control demon exists for velocity or bump)
+                  GPI            Q_i(a) = sum_j w_j psi_ij(a) per policy i; act argmax_a max_i Q_i(a)
+                Score = task reward per step = w . (5 rewards) averaged over 25,000 steps.
+  Tasks (w over light, spin, avoid, velocity, bump):
+                seek light safely                       [ 1, 0, 0, 0, -2]
+                hide from the light, avoid obstacles    [-1, 0, 1, 0,  0]
+                move fast safely                        [ 0, 0, 1, 1,  0]
+
+------------------------------------------------------------------------
+RESULTS
+------------------------------------------------------------------------
+GPI (gpi_log.txt): task reward per step, then each reward per step
+  policy          task     light      spin     avoid  velocity      bump
+
+  seek light safely  (light - 2 bump)
+  random        -0.083     0.078     0.181     0.424     0.001     0.081
+  seek alone     0.238     0.601     0.068     0.253     0.012     0.181
+  spin alone     0.071     0.071     0.717     0.361    -0.000     0.000
+  avoid alone    0.034     0.035     0.198     0.806     0.002     0.001
+  local demons   0.238     0.601     0.068     0.253     0.012     0.181
+  GPI            0.411     0.412     0.151     0.520     0.009     0.001
+
+  hide from the light, avoid obstacles  (-light + avoid)
+  random         0.346
+  seek alone    -0.347
+  spin alone     0.290
+  avoid alone    0.771
+  local demons   0.763     0.002     0.164     0.765    -0.008     0.001
+  GPI            0.789     0.012     0.219     0.801    -0.004     0.001
+
+  move fast safely  (velocity + avoid)
+  random         0.425
+  seek alone     0.265
+  spin alone     0.361
+  avoid alone    0.808
+  local demons   0.808     0.035     0.198     0.806     0.002     0.001
+  GPI            0.846     0.043     0.208     0.816     0.030     0.001
+  (random / X alone rewards are the same on every task; see the first table)
+
+Control demons, x random (train_log.txt):
+  demon          at 3M     mean of last 10 evals    old 7-demon run at 3M (tests/final_offpolicy_vs_onpolicy)
+  seek-light     7.53x     7.73x                    7.16x
+  spin           3.86x     3.86x                    3.86x
+  avoid          1.93x     1.88x                    1.86x
+
+Successor demons, avg |prediction - return| (train_log.txt; 5 states per eval, so noisy):
+  demon                  first 10 evals   last 10 evals   3M eval (predicted / actual return)
+  seek-light | spin           1.42            1.09          2.99 / 3.47
+  seek-light | avoid          5.16            2.96          4.94 / 8.93
+  seek-light | velocity       0.54            0.71          1.71 / 2.07
+  seek-light | bump           3.92            2.54          3.45 / 2.69
+  spin | seek-light           1.52            1.45          1.31 / 1.51
+  spin | avoid                2.99            1.58          8.95 / 9.60
+  spin | velocity             0.06            0.07          0.01 / -0.03
+  spin | bump                 0.11            0.10          0.04 / 0.00
+  avoid | seek-light          0.76            1.00          1.09 / 1.36
+  avoid | spin                1.15            1.51          2.75 / 4.27
+  avoid | velocity            0.86            1.22          1.48 / 0.55
+  avoid | bump                0.20            0.69         -0.42 / 0.19
+  Prediction demons, same columns: obstacle 2.12 -> 1.86, stop 0.82 -> 0.80, light 1.35 -> 0.99,
+  bump-soon 0.79 -> 0.64.
+
+Successor features scored once on the 3M checkpoint (sf_eval.py -> sf_eval.txt). The training-log numbers
+  above use 5 random states per eval; this uses 200 states from ckpt["visited"] (last 20k behaviour states),
+  5 rollouts each under the followed softmax policy (up to 400 steps, stop when discount < 1e-3).
+  pred = sum_b pi(b) psi(b); actual = mean rollout return; se = standard error of |err| over states;
+  corr = correlation of pred and actual over states; noise = rollout noise left in actual (sd / sqrt 5).
+  demon                      pred  actual  |err|  +-se   bias  |err|/|actual|  corr  noise
+  seek-light [ctrl]          7.76    8.41   2.29  0.09  -0.65             27%  0.84   0.66
+  seek-light | spin          2.88    3.28   0.53  0.03  -0.41             16%  0.63   0.30
+  seek-light | avoid         4.71    6.60   2.68  0.12  -1.90             40%  0.49   1.14
+  seek-light | velocity      1.51    1.48   0.59  0.03   0.03             38%  0.74   0.29
+  seek-light | bump          3.66    2.67   1.90  0.11   1.00             71%  0.24   0.89
+  spin | seek-light          1.86    1.94   1.26  0.09  -0.08             65%  0.95   0.05
+  spin [ctrl]               13.58   13.71   0.26  0.02  -0.13              2%  0.76   0.05
+  spin | avoid               7.78    8.03   1.58  0.08  -0.25             20%  0.95   0.14
+  spin | velocity            0.02    0.02   0.04  0.00   0.00             38%  0.96   0.02
+  spin | bump                0.07    0.05   0.09  0.01   0.01            159%  0.37   0.03
+  avoid | seek-light         0.92    1.10   0.42  0.03  -0.18             39%  0.86   0.18
+  avoid | spin               2.60    3.79   1.19  0.03  -1.19             31%  0.63   0.21
+  avoid-obstacles [ctrl]    15.39   14.26   1.19  0.06   1.13              8%  0.80   0.27
+  avoid | velocity           1.47    0.47   1.17  0.05   1.00            105%  0.66   0.30
+  avoid | bump              -0.52    0.11   0.62  0.02  -0.62            590%  0.41   0.05
+  (|err|/|actual| is inflated where the return is near 0: spin | bump, avoid | bump.)
+
+Which policy's values GPI uses (100 EVAL_STARTS x 250 steps, Robot seed 0, inline check on the checkpoint):
+  task                          max task value from: seek / spin / avoid   action = that policy's own
+  seek light safely                                  1% /  49% /  50%             26%
+  hide from the light                                0% /   0% / 100%             58%
+  move fast safely                                   0% /   0% / 100%             58%
+
+GIF (gpi_gif.py -> gpi_tasks.gif): GPI on each task from the first 5 EVAL_STARTS, 250 steps, trail coloured
+  by whose values gave the max. Task reward/step over those 5 starts: 0.555 / 0.810 / 0.847, 0 bumps.
+  (A hand-picked start at (2.5, 0.5) was dropped: the pillar shadows the light there, so seek sees nothing.)
+  On seek light safely, every step that uses spin's values is spent parked in one spot (measured: 247, 250,
+  219, 21 steps for 4 of the 5 robots, each at a single x, y), at 0.10 / 0.77 / 0.87 / 0.32 m from the light.
+  GPI here turns in place where light is visible instead of driving closer. The robot marker takes the
+  trail colour, since a parked robot's trail points all sit under it.
+
+Upper bound: one on-policy Sarsa(lambda) learner per task, trained directly on the task reward
+  (onpolicy/onpolicy.py "<task>" episodic: same features, gamma 0.95, lambda 0.9, eps 0.1, restart every
+  250 steps, 3M steps, seed 0; run 2026-11-14 ~17:10-17:38 in ../code2-runs/task_*, archived in upper_bound/).
+  Scored every 25k on the same 100 EVAL_STARTS x 250 greedy steps (sensor-noise seed SEED+t+1, gpi.py
+  uses seed 0; noise sd 0.005, so the difference should be small [inference]).
+  task                 best demon        GPI (no training)   trained, last 10 evals (final, best)   GPI / trained
+  seek light safely    0.238 seek          0.411               1.110 (1.130, 1.200)                   37%
+  hide from light      0.771 avoid         0.789               0.819 (0.820, 0.830)                   96%
+  move fast safely     0.808 avoid         0.846               1.107 (1.120, 1.130)                   76%
+  At 350k steps the trained learners were already above GPI on all three (0.69 / 0.81 / 1.07).
+
+Five more tasks (2026-11-25, same checkpoint, same gpi.py eval and same on-policy setup; runs ~19:22-23:20,
+on battery, so slower). gpi.py re-run on all 8 tasks: the first 3 reproduce gpi_log.txt line for line.
+"match" = first step where the trained learner's mean of its last 5 evals (125k steps) reaches GPI;
+"never" = not within 3M. A single-eval match (first eval >= GPI) is noisier and is given in brackets.
+  task                        weights               best demon     local   GPI    GPI vs best  trained  GPI/trained  match
+  seek light safely           light - 2 bump        seek   0.238   0.238  0.411    +73%        1.110      37%       225k (200k)
+  hide from light             avoid - light         avoid  0.771   0.763  0.789    +2.3%       0.819      96%       350k (250k)
+  move fast safely            avoid + velocity      avoid  0.808   0.808  0.846    +4.7%       1.107      76%       125k (50k)
+  spin safely                 spin - 2 bump         spin   0.716   0.716  0.716     0%         0.543     132%       never (475k)
+  seek light, keep distance   light + avoid         seek   0.854   0.923  0.935    +9.5%       1.690      55%       350k (325k)
+  seek light fast             light + velocity      seek   0.612   0.612  0.789    +29%        1.120      70%       200k (150k)
+  spin in the dark            spin - light          spin   0.645   0.668  0.672    +4.2%       0.570     118%       1625k (675k)
+  spin and avoid              spin + avoid          spin   1.078   1.325  1.433    +33%        1.344     107%       never (975k)
+  trained = mean of the last 10 evals. GPI is >= every single demon on all 8 tasks (equal on spin safely,
+  where spin alone already never bumps: bump 0.000 per step).
+  On the 5 light/avoid/velocity tasks the trained learner overtakes GPI after 125k-350k steps (median 225k)
+  and ends higher (GPI reaches 37-96% of it). On the 3 spin tasks it does not stay above GPI within 3M
+  steps (GPI reaches 107-132% of it; "spin in the dark" crosses at 1.625M but its last 10 evals, 0.570,
+  are below GPI again). [inference] There the GPI policy rests on the off-policy spin demon, and this
+  on-policy setup (eps 0.1, alpha 0.05) does not learn spinning tasks better; it is not a true upper bound.
+
+------------------------------------------------------------------------
+CONCLUSIONS
+------------------------------------------------------------------------
+  - GPI beats every single policy and the local-demons sum on all three tasks, without training on them.
+  - Seek light safely: the clearest result. local demons = seek alone exactly, because it has no bump
+    demon to subtract; successor features carry the bump reward of each policy, so GPI can avoid bumps.
+  - Hide and move fast: avoid alone is already near the best, and GPI adds 2-5%. Velocity per step is
+    small for every policy (<= 0.03), so in "move fast safely" the avoid term dominates the score.
+  - GPI does NOT mainly switch between the learned policies; it improves on them. Over all 100 starts x
+    250 steps (measured, see RESULTS "Which policy's values GPI uses"), seek light safely takes its max
+    task value from spin 49% / avoid 50% / seek 1%, and only 26% of its actions equal that policy's own
+    action. The other two tasks use avoid's values 100% of the time, with 58% the same action.
+    [inference] seek-light's values are almost never used because seek-light | bump overpredicts bumps
+    (+1.00, sf_eval), so following seek looks worse on "light - 2 bump" than it is.
+  - Control demons learn the same as before (identical rows in the same-code check); x-random ratios
+    are within the eval-to-eval spread of the old run.
+  - Successor features are uneven (sf_eval, 200 states, se <= 0.12 so these are firm):
+      good    spin [ctrl] 2%, avoid [ctrl] 8%, spin | avoid 20% with corr 0.95
+      poor    seek-light | bump: overpredicts bumps (+1.00) and barely ranks states (corr 0.24);
+              avoid | velocity: predicts 1.47 for 0.47; avoid | bump predicts -0.52 (bump is never < 0)
+    Rollout noise is well below |err| for most demons, so these are errors of the demons, not of the
+    measurement. For seek-light | avoid and seek-light | bump the noise is about half of |err|.
+  - GPI is far from a learner trained on the task, except on hide (96%). Seek light safely reaches 37%:
+    [inference] GPI parks where it sees light (GIF) and only improves one step on spin/avoid; move fast
+    reaches 76%, since one step of improvement on avoid adds little velocity (0.030 per step; the trained
+    learner's velocity was not measured). GPI's value is zero training per task, not matching a trained policy.
+  - [inference] GPI still wins although the psi it uses for "seek light safely" (seek-light | bump) and
+    "move fast safely" (avoid | velocity) are among the worst; better psi could raise GPI further.
+
+CAVEATS
+  - One seed, one checkpoint, one noise seed for the GPI eval.
+  - The successor-demon curves in train_log.txt use 5 random states per eval (different each eval), so
+    they are too noisy for trends (e.g. seek-light | avoid 1.54 -> 3.99 between consecutive evals).
+    Use sf_eval.txt for the final accuracy. Only control demons are scored on fixed states in main.py.
+  - GPI acts by argmax, the demons were trained toward softmax (tau 0.1) policies.
+  - Velocity is signed; a policy that reverses earns negative velocity reward.
+
+WHAT IT LED TO
+  - The repo root checkpoint.npz, train_log.txt, eval_per_start.npz now hold this 19-demon run, and
+    gpi_log.txt was added. The old 7-demon results are in tests/final_offpolicy_vs_onpolicy/runs/horde.
+  - Open: tests/final_offpolicy_vs_onpolicy/final_figures.py breaks with 19 demons (use DEMONS[:7]);
+    plotting deferred.
+
+------------------------------------------------------------------------
+HOW TO REPRODUCE
+------------------------------------------------------------------------
+  From an empty folder inside the code directory (RESUME is on, so no checkpoint.npz may be present):
+      PYTHONPATH=.. python3 -u ../main.py > run_console.txt     (~2 h)
+      PYTHONPATH=.. python3 -u ../gpi.py                        (~2 min, reads checkpoint.npz)
+  Needs main.py SF_EVERY = 25_000.
+  Successor-feature scoring, from this folder (~2 min):
+      PYTHONPATH=../.. python3 -u sf_eval.py > sf_eval.txt
+  Upper bound, one empty folder per task inside the code directory (~30 min each, in parallel):
+      PYTHONPATH=.. python3 -u ../onpolicy/onpolicy.py "seek light safely" episodic > onpolicy_log.txt
+  likewise for every other task name in gpi.TASKS (8 tasks; run folders upper_bound/task_*).
+
+------------------------------------------------------------------------
+FILES
+------------------------------------------------------------------------
+  checkpoint.npz       3M state: theta, w, e (19 x 14735), t, friction, robot, prev, obs, visited. gpi.py loads theta.
+  train_log.txt        every 25k: prediction + successor-demon errors, control x random, max|theta|
+  eval_per_start.npz   t (evals), scores (evals x 3 control demons x 100 starts)
+  gpi_log.txt          GPI tables for all 8 tasks (first 3 as above)
+  sf_eval.py           scores the 15 policy x reward values on 200 states of the checkpoint
+  sf_eval.txt          its table (above)
+  sf_eval.npz          pred (3 policies x 5 rewards x 200 states), G (same x 5 rollouts), states, value
+  gpi_gif.py           makes gpi_tasks.gif (PYTHONPATH=../.. python3 gpi_gif.py, ~15 s)
+  gpi_tasks.gif        GPI on the 3 tasks, 5 starts each
+  gpi_figure.py        makes gpi_results.png from gpi_log.txt (python3 gpi_figure.py)
+  gpi_results.png      each policy's task reward split into its weighted rewards, 3 tasks (not in the deck:
+                       slide 23 shows the same numbers as a table)
+  horde_gpi_pseudocode.pdf  2-page pseudocode: demons, off-policy Horde training, local demons and GPI eval
+  upper_bound/task_*/  on-policy learner per task (8 folders): onpolicy_log.txt (every 25k), eval_per_start.npz
+                       (t, scores: evals x 100 starts), checkpoint_onpolicy.npz (theta, t, robot)

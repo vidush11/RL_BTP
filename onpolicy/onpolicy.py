@@ -26,7 +26,8 @@ import numpy as np
 
 from demons import DEMONS
 from env import ARENA, N_ACTIONS, OBSTACLES, Action, Robot
-from features import N_ACTIVE, N_FEATURES, phi
+from features import N_ACTIVE, N_FEATURES, N_STATE, phi
+from gpi import TASKS, VALUE  # GPI tasks: weights over the rewards of VALUE[0]
 from main import CTRL_STEPS, EVAL_STARTS, random_rewards  # shared eval with main.py
 
 STEPS, SEED, EVAL_EVERY = 3_000_000, 0, 25_000
@@ -40,17 +41,22 @@ RESUME = True
 # "episodic" on the command line: every EP_LEN steps jump to a random free spot and heading,
 # so the robot keeps practising far from the light instead of parking next to it
 EPISODIC, EP_LEN = "episodic" in sys.argv, 250
-# which control demon to learn on-policy: start of its name, e.g. "seek", "avoid", "spin"
-K = next(
-    i
-    for i, d in enumerate(DEMONS)
-    if d["name"].startswith(sys.argv[1] if len(sys.argv) > 1 else "seek")
-)
+# what to learn on-policy: a GPI task (e.g. "seek light safely") or the start of a
+# control demon's name, e.g. "seek", "avoid", "spin"
+NAME = sys.argv[1] if len(sys.argv) > 1 else "seek"
+if NAME in TASKS:  # reward = w . (light, spin, avoid, velocity, bump)
+    W, REWARD_FNS = np.array(TASKS[NAME], float), [DEMONS[k]["r"] for k in VALUE[0]]
+    CHANCE = np.nan  # the random policy's task reward is in gpi_log.txt
+else:
+    K = next(i for i, d in enumerate(DEMONS) if d["name"].startswith(NAME))
+    W, REWARD_FNS, CHANCE = np.ones(1), [DEMONS[K]["r"]], random_rewards[K]
 
 
 def q(theta: np.ndarray, obs: np.ndarray) -> np.ndarray:
     """q(s, a) for all 5 actions: sum of the weights of each action's active features."""
-    return np.array([theta[phi(obs, a)].sum() for a in Action])
+    # phi(obs, a) is phi(obs, 0) shifted by a * N_STATE, so tile the state only once
+    idx = phi(obs, 0)
+    return np.array([theta[idx + a * N_STATE].sum() for a in Action])
 
 
 def evaluate(theta: np.ndarray, seed: int) -> np.ndarray:
@@ -65,7 +71,7 @@ def evaluate(theta: np.ndarray, seed: int) -> np.ndarray:
         o = sim.obs()
         for _ in range(CTRL_STEPS):
             o = sim.step(Action(int(np.argmax(q(theta, o)))))
-            per[k] += DEMONS[K]["r"](o) / CTRL_STEPS
+            per[k] += W @ [f(o) for f in REWARD_FNS] / CTRL_STEPS
     return per
 
 
@@ -98,16 +104,14 @@ if __name__ == "__main__":
         else int(rng.integers(N_ACTIONS))
     )
 
-    print(
-        f"{DEMONS[K]['name']} on-policy: reward per step, learned greedy policy vs. random policy"
-    )
+    print(f"{NAME} on-policy: reward per step, learned greedy policy vs. random policy")
     print(f"  {'step':>10}{'learned':>10}{'random':>11}{'learned/random':>18}")
     per_t, per_all = [], []  # per-start history; a resume keeps what is already saved
     if start and os.path.exists(PER):
         per_t, per_all = list(np.load(PER)["t"]), list(np.load(PER)["scores"])
     for t in range(start + 1, STEPS + 1):
         obs2 = env.step(Action(a))
-        r = DEMONS[K]["r"](obs2)  # the same cumulant as the Horde demon
+        r = W @ [f(obs2) for f in REWARD_FNS]  # same cumulant as the Horde demon / task
 
         # next action from the SAME epsilon-greedy policy: this is what makes it on-policy
         q2 = q(theta, obs2)
@@ -145,7 +149,7 @@ if __name__ == "__main__":
             np.savez(
                 PER, t=np.array(per_t), scores=np.array(per_all)
             )  # (evals, starts)
-            learned, chance = per.mean(), random_rewards[K]
+            learned, chance = per.mean(), CHANCE
             print(
                 f"  {t:>10,}{learned:>10.2f}{chance:>11.2f}{learned / chance:>17.2f}x",
                 flush=True,
