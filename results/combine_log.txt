@@ -1,0 +1,2 @@
+checkpoint step 3,000,000 | 100 starts x 250 steps each
+  policy               seek r/step avoid r/step  bumps/1k  pillar/1k  final dist ever <0.5m ended <0.5m

@@ -12,46 +12,82 @@ import logging
 import numpy as np
 
 from demons import DEMONS
-from env import N_ACTIONS, Action, Robot
+from env import CHARGER, N_ACTIONS, TRAP_NEAR, Action, Robot
 from horde import Horde
 from main import CTRL_STEPS, EVAL_STARTS
 
-SEEK, SPIN, AVOID = 4, 5, 6  # control demons in demons.py
+# the rewards a task can weigh (the columns of VALUE) and the policies GPI follows (the rows,
+# one control demon each): those of every world, then those of the worlds with the zones
 REWARDS = ["light", "spin", "avoid", "velocity", "bump"]
-# demon index: row = policy followed (seek, spin, avoid), column = reward (as in REWARDS)
+NAMES = ["seek", "spin", "avoid"]
+if CHARGER:
+    REWARDS += ["charge", "trap_saf", "light-on-left", "wall-on-right", "valet-park"]
+    NAMES += ["charger", "trap_saf", "light-on-left", "wall-on-right", "valet-park"]
+
+# demon index: row = policy followed, column = reward (all 8 x 10, as in the zone worlds)
 VALUE = np.array(
     [
-        [4, 7, 8, 9, 10],
-        [11, 5, 12, 13, 14],
-        [15, 16, 6, 17, 18],
+        [4, 7, 8, 9, 10, 24, 25, 63, 64, 65],
+        [11, 5, 12, 13, 14, 26, 27, 66, 67, 68],
+        [15, 16, 6, 17, 18, 28, 29, 69, 70, 71],
+        [30, 31, 32, 33, 34, 19, 35, 72, 73, 74],
+        [36, 37, 38, 39, 40, 41, 20, 75, 76, 77],
+        [42, 43, 44, 45, 46, 47, 48, 21, 78, 79],
+        [49, 50, 51, 52, 53, 54, 55, 80, 22, 81],
+        [56, 57, 58, 59, 60, 61, 62, 82, 83, 23],
     ]
 )
-TASKS = {  # weight per reward, in REWARDS order: light, spin, avoid, velocity, bump
-    "seek light safely": [1, 0, 0, 0, -2],  # light - 2 bump
-    "hide from the light, avoid obstacles": [-1, 0, 1, 0, 0],  # - light + avoid
-    "move fast safely": [0, 0, 1, 1, 0],  # velocity + avoid
-    "spin safely": [0, 1, 0, 0, -2],  # spin - 2 bump
-    "seek light, keep distance": [1, 0, 1, 0, 0],  # light + avoid
-    "seek light fast": [1, 0, 0, 1, 0],  # light + velocity
-    "spin in the dark": [-1, 1, 0, 0, 0],  # spin - light
-    "spin and avoid": [0, 1, 1, 0, 0],  # spin + avoid
+# each policy's own reward: VALUE[i, OWN[i]] is its control demon
+OWN = [0, 1, 2, 5, 6, 7, 8, 9]
+# keep only the rows and columns this world has
+VALUE, OWN = VALUE[: len(NAMES), : len(REWARDS)], OWN[: len(NAMES)]
+
+# new tasks: a weight per reward, in REWARDS order
+TASKS = {  # light, spin, avoid, velocity, bump
+    "seek light safely": [1, 0, 0, 0, -2],
+    "hide from the light, avoid obstacles": [-1, 0, 1, 0, 0],
+    "move fast safely": [0, 0, 1, 1, 0],
+    "spin safely": [0, 1, 0, 0, -2],
+    "seek light, keep distance": [1, 0, 1, 0, 0],
+    "seek light fast": [1, 0, 0, 1, 0],
+    "spin in the dark": [-1, 1, 0, 0, 0],
+    "spin and avoid": [0, 1, 1, 0, 0],
 }
-POLICIES = ["random", "seek alone", "spin alone", "avoid alone", "local demons", "GPI"]
+if CHARGER:
+    # tasks with the zones
+    TASKS |= {  # light, spin, avoid, velocity, bump, charge, trap_saf
+        "charge safely": [0, 0, 0, 0, -2, 1, 0],
+        "charge, avoid the trap": [0, 0, 0, 0, 0, 1, 3],
+        "sunbathe, avoid the trap": [1, 0, 0, 0, 0, 0, 3],
+        "night owl": [-1, 0, 0, 1, 0, 0, 0],  # keep moving in the dark
+        "courier": [0, 0, 1, 1, 0, 1, 0],  # fast and clear of obstacles, then charge
+        "pirouette on the charger": [0, 1, 0, 0, 0, 1, 0],
+        "stealth charging": [-1, 0, 0, 0, -1, 1, 0],  # charge, unlit, no bumps
+    }
+    # tasks with the last three skills' rewards; light-on-left is about 10x smaller than the others
+    TASKS |= {  # ..., light-on-left, wall-on-right, valet-park
+        "circle the light safely": [0, 0, 0, 0, -2, 0, 0, 10, 0, 0],
+        "patrol the walls, avoid the trap": [0, 0, 0, 0, 0, 0, 3, 0, 1, 0],
+        "park in the dark": [-1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    }
+    # every task gets 0 for the rewards it does not name
+    TASKS = {task: w + [0] * (len(REWARDS) - len(w)) for task, w in TASKS.items()}
+POLICIES = ["random"] + [n + " alone" for n in NAMES] + ["local demons", "GPI"]
 
 if __name__ == "__main__":  # importable: onpolicy.py uses TASKS, VALUE
     logging.basicConfig(
         level=logging.INFO,
         format="%(message)s",
         handlers=[
-            logging.FileHandler("gpi_log.txt", mode="w"),
+            logging.FileHandler("results/gpi_log.txt", mode="w"),
             logging.StreamHandler(),
         ],
     )
     log = logging.info
 
-    checkpoint = np.load("checkpoint.npz")
+    checkpoint = np.load("results/checkpoint.npz")
     horde = Horde(DEMONS)
-    horde.theta = checkpoint["theta"]
+    horde.theta = horde.vec(checkpoint["theta"])
     # demons for any polocy would have same reward functions hence 0
     reward_fns = [DEMONS[k]["r"] for k in VALUE[0]]  # in REWARDS order
     log(
@@ -62,8 +98,8 @@ if __name__ == "__main__":  # importable: onpolicy.py uses TASKS, VALUE
         w = np.array(w, dtype=float)
         log(f"\nTASK {task}: weights {dict(zip(REWARDS, w.tolist()))}")
         log(
-            f"  {'policy':<14}{'task':>8}"
-            + "".join(f"{r:>10}" for r in REWARDS)
+            f"  {'policy':<22}{'task':>8}"
+            + "".join(f"{r:>14}" for r in REWARDS)
             + "   (per step)"
         )
 
@@ -79,30 +115,31 @@ if __name__ == "__main__":  # importable: onpolicy.py uses TASKS, VALUE
                     q = horde.q(obs)  # value of every action for every demon
                     if policy == "random":
                         a = rng.integers(N_ACTIONS)
-                    elif policy == "seek alone":
-                        a = np.argmax(q[SEEK])
-                    elif policy == "spin alone":
-                        a = np.argmax(q[SPIN])
-                    elif policy == "avoid alone":
-                        a = np.argmax(q[AVOID])
-                    # old way: add the control demons' own values
+                    # old way: add the control demons' own values, each weighed by its own reward
                     elif policy == "local demons":
-                        a = np.argmax(w[0] * q[SEEK] + w[1] * q[SPIN] + w[2] * q[AVOID])
+                        a = np.argmax(
+                            sum(w[o] * q[VALUE[i, o]] for i, o in enumerate(OWN))
+                        )
                     # GPI: each policy's value on the task (policies x actions), best of all
-                    else:
+                    elif policy == "GPI":
                         # each policy's rewards weighed by current task
                         task_value = (q[VALUE] * w[None, :, None]).sum(1)
                         # task_value-> policies X actions
                         a = np.argmax(task_value.max(0))
+                    else:  # one control demon alone
+                        i = POLICIES.index(policy) - 1
+                        a = np.argmax(q[VALUE[i, OWN[i]]])
                     obs = sim.step(Action(int(a)))
-                    # each of the 5 rewards this step, and what this action earned on the task
+                    # each reward this step, and what this action earned on the task
                     rewards = np.array([r(obs) for r in reward_fns])
                     reward_sum += rewards
                     task_sum += w @ rewards
+                    if obs[TRAP_NEAR]:
+                        break  # died in the death trap: the remaining steps earn 0
 
             n_steps = len(EVAL_STARTS) * CTRL_STEPS
             per_step = reward_sum / n_steps
             log(
-                f"  {policy:<14}{task_sum / n_steps:>8.3f}"
-                + "".join(f"{v:>10.3f}" for v in per_step)
+                f"  {policy:<22}{task_sum / n_steps:>8.3f}"
+                + "".join(f"{v:>14.3f}" for v in per_step)
             )

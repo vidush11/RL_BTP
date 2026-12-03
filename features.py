@@ -15,6 +15,8 @@ import numpy as np
 from env import (
     ANG_VEL,
     BUMP,
+    CHARGE,
+    CHARGER,
     COMPASS_X,
     COMPASS_Y,
     IR_B,
@@ -26,14 +28,19 @@ from env import (
     LIGHT_FL,
     LIGHT_FR,
     N_ACTIONS,
+    TRAP_NEAR,
     VEL,
     Action,
 )
 
 # one entry per sensor, in env.py's order:
-#              IR_F IR_L IR_R IR_B  FL   FR   BL   BR   VEL ANG_VEL BUMP CX    CY
-LOW = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.6, -3.0, 0.0, -1.0, -1.0])
-HIGH = np.array([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.6, 3.0, 1.0, 1.0, 1.0])
+#              IR_F IR_L IR_R IR_B  FL   FR   BL   BR   VEL ANG_VEL BUMP CX    CY  CHARGE TRAP
+LOW = np.array(
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.6, -3.0, 0.0, -1.0, -1.0, 0.0, 0.0]
+)
+HIGH = np.array(
+    [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.6, 3.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+)
 
 # (sensor indices, bins per dimension, number of tilings)
 GROUPS = [
@@ -45,11 +52,17 @@ GROUPS = [
     ((ANG_VEL,), 8, 4),
     ((IR_F, VEL), 8, 4),  # joint: "how close AND how fast" matters
     ((IR_F, ANG_VEL), 8, 4),  # turning changes time-to-wall a lot
-    ((COMPASS_X, COMPASS_Y), 8, 4),  # joint: the full heading as one point on the circle
+    (
+        (COMPASS_X, COMPASS_Y),
+        8,
+        4,
+    ),  # joint: the full heading as one point on the circle
     ((BUMP,), 2, 1),
     ((IR_F, IR_B), 8, 4),  # joint: space ahead AND behind
     ((LIGHT_BL, LIGHT_BR), 8, 4),  # joint: which side the light is on when it is behind
 ]
+if CHARGER:  # worlds with the floor switches: tiled like bump
+    GROUPS += [((CHARGE,), 2, 1), ((TRAP_NEAR,), 2, 1)]
 
 np.random.seed(0)
 

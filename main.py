@@ -16,15 +16,23 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from demons import DEMONS, greedy
-from env import N_ACTIONS, Action, Robot
+from env import N_ACTIONS, TRAP_NEAR, Action, Robot
 from horde import Horde
+from worlds import WORLD
 from viz import Live
 
-STEPS, STICK, SEED, EVAL_EVERY = 3_000_000, 0.8, 0, 25_000
+STEPS, STICK, EVAL_EVERY = 3_000_000, 0.8, 50_000
+SEED = int(os.environ.get("SEED", 0))  # the robot's noise and the behaviour; evaluation starts stay fixed
 N_CTRL, CTRL_STEPS = 100, 250  # control eval: number of starts, steps from each
-SF_EVERY = 25_000  # successor-feature demons: scored every 25k
+SF_EVERY = 250_000  # successor-feature demons: scored every 250k (42 demons make each eval slow)
+# steps at which the weights are kept, to show learning over time (step 0 is all zeros)
+SNAPS = [50_000, 250_000, 500_000, 1_000_000, 2_000_000, 3_000_000]
 VIZ, RESUME = False, True  # RESUME=False (or deleting CHK) trains from scratch
-CHK, LOG, PER = "checkpoint.npz", "train_log.txt", "eval_per_start.npz"
+CHK, LOG, PER = (
+    "results/checkpoint.npz",
+    "results/train_log.txt",
+    "results/eval_per_start.npz",
+)
 CTRL = [i for i, d in enumerate(DEMONS) if d["pi"] is greedy and "follow" not in d]
 
 # Shared evaluation, also imported by onpolicy.py.
@@ -50,6 +58,8 @@ for st in EVAL_STARTS:
     for _ in range(CTRL_STEPS):
         _obs = sim_temp.step(Action(rng.integers(N_ACTIONS)))
         random_rewards[CTRL] += [DEMONS[i]["r"](_obs) for i in CTRL]
+        if _obs[TRAP_NEAR]:
+            break  # died in the death trap: no more reward from this start
 random_rewards /= N_CTRL * CTRL_STEPS  # averaging the reward with steps, starts
 
 
@@ -67,6 +77,8 @@ def evaluate(horde, seed, horizon=400, sf=True):
                 for _ in range(CTRL_STEPS):
                     o = sim.step(Action(np.argmax(horde.q(o)[i])))
                     per[CTRL.index(i), k] += d["r"](o) / CTRL_STEPS
+                    if o[TRAP_NEAR]:
+                        break  # died in the death trap: the remaining steps earn 0
             x, y = per[CTRL.index(i)].mean(), random_rewards[i]
             rows.append((d["name"], "ctrl", x, y, x / y if y > 1e-9 else np.inf))
             continue
@@ -105,6 +117,7 @@ def evaluate(horde, seed, horizon=400, sf=True):
 
 
 if __name__ == "__main__":
+    os.makedirs("results", exist_ok=True)
     resuming = RESUME and os.path.exists(CHK)
     logging.basicConfig(
         level=logging.INFO,
@@ -121,7 +134,8 @@ if __name__ == "__main__":
     if resuming:
         ck = np.load(CHK)
         assert ck["theta"].shape == horde.theta.shape, f"{CHK}: different demons"
-        horde.theta, horde.w, horde.e = ck["theta"], ck["w"], ck["e"]
+        assert str(ck["world"]) == WORLD, f"{CHK}: trained in world {ck['world']}"
+        horde.theta, horde.w, horde.e = (horde.vec(ck[k]) for k in ("theta", "w", "e"))
         start, prev, obs = int(ck["t"]), Action(int(ck["prev"])), ck["obs"]
         visited = list(ck["visited"])
         env = Robot(seed=SEED + start, friction=float(ck["friction"]))
@@ -170,23 +184,26 @@ if __name__ == "__main__":
                 log(f"  {name:<30}{x:>10.2f}{y:>11.2f}{z:>17.2f}x")
         log(
             "  max|theta| per demon: "
-            + " ".join(f"{v:.3g}" for v in np.abs(horde.theta).max(1))
+            + " ".join(f"{v:.3g}" for v in horde.theta.abs().max(1).values.tolist())
         )
 
         # write to a temp file then rename, so a crash never leaves a half-written checkpoint
         np.savez(
-            "checkpoint.tmp.npz",
-            theta=horde.theta,
-            w=horde.w,
-            e=horde.e,
+            "results/checkpoint.tmp.npz",
+            theta=horde.theta.cpu().numpy(),
+            w=horde.w.cpu().numpy(),
+            e=horde.e.cpu().numpy(),
             robot=np.array(env.get_state()),
             friction=env.friction,
+            world=WORLD,
             t=t,
             prev=int(prev),
             obs=obs,
             visited=np.array(visited[-20000:]),
         )
-        os.replace("checkpoint.tmp.npz", CHK)
+        os.replace("results/checkpoint.tmp.npz", CHK)
+        if t in SNAPS:
+            np.save(f"results/theta_{t}.npy", horde.theta.cpu().numpy())
         log(f"saved checkpoint -> {CHK}")
 
     if live:

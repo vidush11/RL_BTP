@@ -34,6 +34,7 @@ Task reward per step over the same 100 start states × 250 steps. All results ar
 
 | file | what it does |
 |---|---|
+| `worlds.py` | the worlds (E0-E4): arena size, pillars, lights, charging spot, death trap, sliding pillars |
 | `env.py` | the simulated robot: 3 × 3 m arena, two pillars, a light with shadows, 13 sensor readings, 5 actions |
 | `features.py` | tile coding of 11 sensor groups into one shared binary feature vector |
 | `demons.py` | every demon: cumulant, discount, target policy (prediction, control and successor-feature demons) |
@@ -46,8 +47,8 @@ Task reward per step over the same 100 start states × 250 steps. All results ar
 Requirements: Python 3 with `numpy` and `matplotlib`.
 
 ```bash
-python3 main.py                                               # train the 19-demon Horde (3M steps), writes checkpoint.npz
-python3 gpi.py                                                # GPI and baselines on all tasks, writes gpi_log.txt
+python3 main.py                                               # train the 19-demon Horde (3M steps), writes results/checkpoint.npz
+python3 gpi.py                                                # GPI and baselines on all tasks, writes results/gpi_log.txt
 python3 onpolicy/onpolicy.py "seek light safely" episodic     # from-scratch baseline for one task
 ```
 

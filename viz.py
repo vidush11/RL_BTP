@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from demons import DEMONS
-from env import ARENA, LIGHT, OBSTACLES
+from env import ARENA, CURR_LIGHTS, CURR_PILLARS
 
 
 class Live:
@@ -26,8 +26,8 @@ class Live:
         self.fig, (a1, a2, self.a3) = plt.subplots(1, 3, figsize=(15, 4.3))
 
         a1.set(xlim=(0, ARENA), ylim=(0, ARENA), title="robot trail", aspect="equal")
-        a1.plot(*LIGHT, marker="*", ms=18, color="gold", zorder=3)
-        for cx, cy, r in OBSTACLES:
+        a1.plot(*CURR_LIGHTS.T, "*", ms=18, color="gold", zorder=3)  # every light
+        for cx, cy, r in CURR_PILLARS:
             a1.add_patch(plt.Circle((cx, cy), r, color="gray"))
         (self.path,) = a1.plot([], [], lw=0.5, alpha=0.6, color="steelblue")
         (self.dot,) = a1.plot([], [], "o", ms=8, color="crimson", zorder=4)

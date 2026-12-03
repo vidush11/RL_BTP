@@ -25,7 +25,7 @@ import sys
 import numpy as np
 
 from demons import DEMONS
-from env import ARENA, N_ACTIONS, OBSTACLES, Action, Robot
+from env import ARENA, N_ACTIONS, CURR_PILLARS, Action, Robot
 from features import N_ACTIVE, N_FEATURES, N_STATE, phi
 from gpi import TASKS, VALUE  # GPI tasks: weights over the rewards of VALUE[0]
 from main import CTRL_STEPS, EVAL_STARTS, random_rewards  # shared eval with main.py
@@ -35,7 +35,7 @@ GAMMA = 0.95  # same horizon as the control demons (~20 steps)
 LAM = 0.9  # on-policy, so a long trace is safe (off-policy it blew up above ~0.7)
 ALPHA = 0.05 / N_ACTIVE  # per active feature, same scaling as horde.py
 EPS = 0.1  # exploration: 10% of the time take a random action
-CHK = "checkpoint_onpolicy.npz"  # separate from the Horde's checkpoint.npz
+CHK = "checkpoint_onpolicy.npz"  # separate from the Horde's results/checkpoint.npz
 PER = "eval_per_start.npz"  # every eval: reward/step from each of EVAL_STARTS
 RESUME = True
 # "episodic" on the command line: every EP_LEN steps jump to a random free spot and heading,
@@ -46,7 +46,7 @@ EPISODIC, EP_LEN = "episodic" in sys.argv, 250
 NAME = sys.argv[1] if len(sys.argv) > 1 else "seek"
 if NAME in TASKS:  # reward = w . (light, spin, avoid, velocity, bump)
     W, REWARD_FNS = np.array(TASKS[NAME], float), [DEMONS[k]["r"] for k in VALUE[0]]
-    CHANCE = np.nan  # the random policy's task reward is in gpi_log.txt
+    CHANCE = np.nan  # the random policy's task reward is in results/gpi_log.txt
 else:
     K = next(i for i, d in enumerate(DEMONS) if d["name"].startswith(NAME))
     W, REWARD_FNS, CHANCE = np.ones(1), [DEMONS[K]["r"]], random_rewards[K]
@@ -130,7 +130,7 @@ if __name__ == "__main__":
             ):  # random free spot, 0.12 m from walls and pillars as in env.step
                 x, y = rng.uniform(0.12, ARENA - 0.12, 2)
                 gap = (
-                    np.hypot(x - OBSTACLES[:, 0], y - OBSTACLES[:, 1]) - OBSTACLES[:, 2]
+                    np.hypot(x - CURR_PILLARS[:, 0], y - CURR_PILLARS[:, 1]) - CURR_PILLARS[:, 2]
                 )
                 if gap.min() > 0.12:
                     break

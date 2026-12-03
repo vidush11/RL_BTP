@@ -15,12 +15,20 @@ import logging
 import numpy as np
 
 from demons import DEMONS
-from env import BUMP, LIGHT, N_ACTIONS, OBSTACLES, Action, Robot
+from env import BUMP, CURR_LIGHTS, N_ACTIONS, CURR_PILLARS, Action, Robot
 from horde import Horde
 
-CHK, LOG = "checkpoint.npz", "combine_log.txt"
+CHK, LOG = "results/checkpoint.npz", "results/combine_log.txt"
 N_STARTS, STEPS, SEED = 100, 250, 0
-WEIGHTS = [0.0, 0.25, 0.4, 0.5, 0.6, 0.75, 1.0]  # finer around the sweet spot (0.5 at 3M)
+WEIGHTS = [
+    0.0,
+    0.25,
+    0.4,
+    0.5,
+    0.6,
+    0.75,
+    1.0,
+]  # finer around the sweet spot (0.5 at 3M)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -32,7 +40,7 @@ log = logging.info
 # trained weights of all demons; we only use two of them
 ck = np.load(CHK)
 horde = Horde(DEMONS)
-horde.theta = ck["theta"]
+horde.theta = horde.vec(ck["theta"])
 names = [d["name"] for d in DEMONS]
 seek, avoid = names.index("seek-light [ctrl]"), names.index("avoid-obstacles [ctrl]")
 
@@ -57,18 +65,31 @@ for label, ws, wa in policies:
         o, near = sim.obs(), False
         for _ in range(STEPS):
             q = horde.q(o)  # (demons x actions)
-            a = rng.integers(N_ACTIONS) if label == "random" else np.argmax(ws * q[seek] + wa * q[avoid])
+            a = (
+                rng.integers(N_ACTIONS)
+                if label == "random"
+                else np.argmax(ws * q[seek] + wa * q[avoid])
+            )
             o = sim.step(Action(int(a)))
 
             light += DEMONS[seek]["r"](o)  # front light: what seek-light is trained on
-            clear += DEMONS[avoid]["r"](o)  # 1 - max IR - bump: what avoid is trained on
-            near |= np.hypot(*(LIGHT - [sim.x, sim.y])) < 0.5
+            clear += DEMONS[avoid]["r"](
+                o
+            )  # 1 - max IR - bump: what avoid is trained on
+            near |= (
+                np.hypot(*(CURR_LIGHTS - [sim.x, sim.y]).T).min() < 0.5
+            )  # nearest light
             bumps += o[BUMP]
             # pillars are >0.7 m from walls, so a bump this close to a pillar is a pillar hit
-            gap_to_pillar = np.hypot(sim.x - OBSTACLES[:, 0], sim.y - OBSTACLES[:, 1]) - OBSTACLES[:, 2]
+            gap_to_pillar = (
+                np.hypot(sim.x - CURR_PILLARS[:, 0], sim.y - CURR_PILLARS[:, 1])
+                - CURR_PILLARS[:, 2]
+            )
             pillar += o[BUMP] * (gap_to_pillar.min() < 0.2)
 
-        final_dist = np.hypot(*(LIGHT - [sim.x, sim.y]))
+        final_dist = np.hypot(
+            *(CURR_LIGHTS - [sim.x, sim.y]).T
+        ).min()  # to the nearest light
         dist += final_dist
         reached += final_dist < 0.5  # ended the run within 0.5 m of the light
         ever += near  # got within 0.5 m of the light at some point
