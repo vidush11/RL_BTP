@@ -1,0 +1,253 @@
+checkpoint step 3,000,000 | 100 starts x 250 steps
+
+TASK seek light safely: weights {'light': 1.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': -2.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.091         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               0.496         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.196         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.122         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone           -0.034         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.270         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.169         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone     -0.155         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone        -0.026         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.496         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  GPI                      0.576         0.588         0.131         0.518         0.010         0.006         0.007         0.971         0.004         0.010         0.005
+
+TASK hide from the light, avoid obstacles: weights {'light': -1.0, 'spin': 0.0, 'avoid': 1.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.125         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone              -0.455         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.095         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.369         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.171         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.110         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone     -0.079         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone     -0.069         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.185         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.468         0.055         0.063         0.523         0.018         0.007         0.109         0.858         0.002         0.011         0.106
+  GPI                      0.472         0.066         0.165         0.538         0.041         0.009         0.024         0.912         0.003         0.019         0.021
+
+TASK move fast safely: weights {'light': 0.0, 'spin': 0.0, 'avoid': 1.0, 'velocity': 1.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.342         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               0.226         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.327         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.562         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.298         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           0.098         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.476         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      0.242         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.311         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.562         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  GPI                      0.408         0.114         0.088         0.316         0.092         0.008         0.001         0.438         0.006         0.015         0.001
+
+TASK spin safely: weights {'light': 0.0, 'spin': 1.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': -2.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.037         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone              -0.043         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.664         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.123         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone           -0.141         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.361         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.119         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone     -0.247         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone        -0.129         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.664         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  GPI                      0.672         0.236         0.708         0.345        -0.000         0.018         0.010         0.990         0.000         0.001         0.010
+
+TASK seek light, keep distance: weights {'light': 1.0, 'spin': 0.0, 'avoid': 1.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.557         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               0.896         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.561         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.671         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.416         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           0.274         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.680         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      0.213         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.426         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             1.181         0.683         0.180         0.499         0.011         0.004         0.002         0.980         0.005         0.010         0.001
+  GPI                      1.048         0.487         0.070         0.561         0.010         0.019         0.001         0.943         0.002         0.012         0.001
+
+TASK seek light fast: weights {'light': 1.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 1.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.218         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               0.681         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.232         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.193         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.127         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           0.208         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.555         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      0.311         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.126         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.681         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  GPI                      0.797         0.770         0.126         0.259         0.027         0.115         0.001         0.971         0.013         0.022         0.001
+
+TASK spin in the dark: weights {'light': -1.0, 'spin': 1.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                  -0.054         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone              -0.538         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.468         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.000         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone           -0.106         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.091         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone     -0.051         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone     -0.092         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone        -0.104         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.302         0.063         0.365         0.107         0.012         0.188         0.127         0.968         0.001         0.005         0.123
+  GPI                      0.493         0.179         0.672         0.305         0.002         0.056         0.013         0.990         0.000         0.002         0.012
+
+TASK spin and avoid: weights {'light': 0.0, 'spin': 1.0, 'avoid': 1.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.504         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               0.358         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               1.028         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.672         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.310         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           0.183         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.629         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      0.121         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.322         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             1.074         0.208         0.616         0.458         0.001         0.023         0.009         0.957         0.001         0.007         0.007
+  GPI                      1.027         0.167         0.527         0.501        -0.022         0.025         0.004         0.866         0.001         0.005         0.003
+
+TASK charge safely: weights {'light': 0.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': -2.0, 'charge': 1.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                  -0.094         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone              -0.178         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone              -0.027         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone             -0.025         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.026         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.448         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone     -0.208         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone     -0.289         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.016         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.026         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  GPI                      0.199         0.183         0.175         0.460         0.016         0.011         0.221         0.868         0.002         0.014         0.218
+
+TASK charge, avoid the trap: weights {'light': 0.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 1.0, 'trap_saf': 3.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   2.720         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               2.972         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               2.959         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              2.278         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            3.022         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           2.888         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      2.674         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      1.606         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         3.018         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             3.075         0.120         0.112         0.202         0.017         0.142         0.191         0.961         0.002         0.019         0.167
+  GPI                      2.996         0.158         0.116         0.174         0.017         0.172         0.127         0.956         0.002         0.018         0.110
+
+TASK sunbathe, avoid the trap: weights {'light': 1.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 3.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   2.904         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               3.646         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               3.182         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              2.425         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            2.962         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           3.067         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      3.051         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      1.739         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         2.977         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             3.443         0.500         0.098         0.110         0.020         0.204         0.008         0.981         0.003         0.025         0.005
+  GPI                      3.573         0.631         0.098         0.134         0.017         0.166         0.009         0.981         0.001         0.027         0.006
+
+TASK night owl: weights {'light': -1.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 1.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                  -0.215         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone              -0.671         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone              -0.234         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone             -0.109         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone           -0.119         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.175         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone     -0.204         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      0.029         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone        -0.114         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons            -0.053         0.049         0.015         0.254        -0.004         0.133         0.073         0.845         0.002         0.022         0.062
+  GPI                      0.013         0.048         0.035         0.203         0.061         0.086         0.041         0.818         0.003         0.038         0.028
+
+TASK courier: weights {'light': 0.0, 'spin': 0.0, 'avoid': 1.0, 'velocity': 1.0, 'bump': 0.0, 'charge': 1.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.374         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               0.228         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.337         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.566         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.481         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           0.111         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.478         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      0.250         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.473         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.739         0.123         0.164         0.435         0.035         0.010         0.269         0.832         0.002         0.015         0.265
+  GPI                      0.515         0.133         0.092         0.356         0.100         0.007         0.059         0.521         0.006         0.016         0.058
+
+TASK pirouette on the charger: weights {'light': 0.0, 'spin': 1.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 1.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   0.194         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               0.140         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               0.710         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.155         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.200         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           0.114         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.331         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      0.057         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.178         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.803         0.206         0.607         0.326         0.004         0.036         0.197         0.945         0.001         0.006         0.194
+  GPI                      0.784         0.232         0.679         0.359        -0.006         0.031         0.105         0.981         0.000         0.002         0.104
+
+TASK stealth charging: weights {'light': -1.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': -1.0, 'charge': 1.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                  -0.247         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone              -0.764         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone              -0.241         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone             -0.162         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone           -0.018         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.409         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone     -0.483         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone     -0.281         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone        -0.032         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.013         0.049         0.013         0.256         0.002         0.124         0.186         0.873         0.002         0.021         0.184
+  GPI                      0.174         0.048         0.053         0.412         0.014         0.011         0.233         0.951         0.002         0.022         0.229
+
+TASK circle the light safely: weights {'light': 0.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': -2.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 10.0, 'wall-on-right': 0.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                  -0.097         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone              -0.103         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone              -0.035         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              0.006         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone           -0.129         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.444         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      0.286         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone     -0.160         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone        -0.112         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.286         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  GPI                      0.286         0.368         0.132         0.401         0.076         0.004         0.036         0.909         0.029         0.030         0.034
+
+TASK patrol the walls, avoid the trap: weights {'light': 0.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 3.0, 'light-on-left': 0.0, 'wall-on-right': 1.0, 'valet-park': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                   2.705         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone               2.988         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone               2.950         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone              2.286         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            2.870         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone           2.892         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone      2.731         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone      1.690         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         2.884         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             2.953         0.201         0.122         0.145         0.031         0.186         0.027         0.975         0.003         0.028         0.018
+  GPI                      2.922         0.187         0.111         0.087         0.026         0.237         0.045         0.967         0.002         0.022         0.032
+
+TASK park in the dark: weights {'light': -1.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': 0.0, 'charge': 0.0, 'trap_saf': 0.0, 'light-on-left': 0.0, 'wall-on-right': 0.0, 'valet-park': 1.0}
+  policy                    task         light          spin         avoid      velocity          bump        charge      trap_saf light-on-left wall-on-right    valet-park   (per step)
+  random                  -0.192         0.216         0.163         0.341         0.001         0.063         0.032         0.896         0.003         0.017         0.024
+  seek alone              -0.674         0.676         0.137         0.220         0.005         0.090         0.002         0.990         0.008         0.018         0.001
+  spin alone              -0.223         0.233         0.700         0.328        -0.001         0.018         0.010         0.983         0.000         0.001         0.010
+  avoid alone             -0.149         0.151         0.151         0.520         0.042         0.014         0.004         0.758         0.003         0.012         0.002
+  charger alone            0.058         0.123         0.017         0.293         0.004         0.079         0.183         0.946         0.003         0.031         0.181
+  trap_saf alone          -0.183         0.192         0.101         0.082         0.016         0.231         0.013         0.958         0.002         0.017         0.009
+  light-on-left alone     -0.379         0.380         0.329         0.301         0.175         0.105         0.002         0.891         0.050         0.060         0.001
+  wall-on-right alone     -0.139         0.141         0.049         0.072         0.170         0.148         0.008         0.533         0.014         0.092         0.002
+  valet-park alone         0.039         0.120         0.016         0.306         0.006         0.073         0.161         0.952         0.003         0.027         0.159
+  local demons             0.096         0.052         0.012         0.255         0.003         0.121         0.150         0.890         0.002         0.022         0.148
+  GPI                      0.085         0.045         0.018         0.294         0.003         0.046         0.132         0.914         0.002         0.024         0.131

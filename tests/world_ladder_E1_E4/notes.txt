@@ -1,0 +1,308 @@
+========================================================================
+ World ladder E1-E4: Horde + GPI in larger, harder worlds, 3 seeds each
+========================================================================
+
+QUESTION
+  The robot was trained and tested in E0 (3 m arena, 2 pillars, 1 light). Does the same Horde
+  (GQ(lambda), tile coding, successor features) and the same GPI still work, unchanged, when the
+  world gets bigger (E1), denser (E2), gains a charging spot and a death trap (E3), and finally
+  sliding pillars (E4)? Where does it get worse, and is GPI still better than single skills?
+
+ANSWER
+  Yes, it still learns in every world and GPI still beats single skills on most tasks, but every
+  step up the ladder lowers the scores, and GPI's edge is smallest in E4 (sliding pillars).
+    Number of tasks where GPI scores higher / lower than the other method in all 3 seeds
+    (the remaining tasks are mixed: higher in some seeds, lower in others):
+                                         E1 (8 tasks)  E2 (8 tasks)  E3 (18 tasks)  E4 (18 tasks)
+      GPI vs best single skill alone       5 / 2         4 / 0         12 / 1          8 / 4
+      GPI vs local demons                  4 / 2         4 / 1         12 / 0          5 / 4
+    Control demons, learned/random reward per step (table 2):
+                                           E1      E2      E3      E4
+      seek-light                         4.09x   3.44x   3.27x   3.25x   pillars hurt it most
+      spin                               3.86x   3.86x   4.34x   4.32x   no goal, barely changes
+      avoid-obstacles                    1.87x   1.90x   1.86x   1.52x   drops with sliding pillars
+
+------------------------------------------------------------------------
+SETUP
+------------------------------------------------------------------------
+  Date          2026-12-03 .. 2026-12-04
+  Code          repo commit fbb1e7c ("Extended env to 6X6, updated code to run on cluster"),
+                no local changes; worlds in worlds.py, picked by the WORLD env var
+  Worlds        E1  6 m arena, 3 lights, 2 pillars
+                E2  6 m arena, 3 lights, 5 pillars
+                E3  E2 + charging spot at (5.2, 5.2) and death trap at (3.0, 1.2), both 0.5 m discs,
+                    seen as binary floor switches (sensors CHARGE, TRAP_NEAR, like bump);
+                    entering the trap ends the episode (gamma 0 for every demon)
+                E4  E3 zones, a different 5-pillar layout, pillar 0 slides horizontally
+                    (0.1 m/s, between x 0.3 and 3.0) and pillar 1 vertically (0.12 m/s, y 0.4 .. 4.8);
+                    they turn only at their end points, never because of the robot
+                Sensor ranges scale with the arena (S = ARENA / 3 in env.py).
+  Demons        E1, E2: the same 19 as E0 (4 prediction, 3 control, 12 successor demons)
+                E3, E4: 84 = those 19 + 5 new control demons (seek-charger, trap_saf, light-on-left,
+                wall-on-right, valet-park) + successor demons so that every one of the 8 policies has a
+                demon for every one of the 10 rewards (gpi.VALUE, 8 x 10).
+                All: gamma 0.95, lambda 0.3, alpha 0.1, beta 0.01.
+  Training      main.py: 3M steps, sticky-random behaviour (STICK 0.8), SEED 0, 1, 2.
+                E1, E2: on the Mac, 6 runs in parallel, from scratch, 15:38 -> 18:22..18:35 on 12-03.
+                E3, E4: on the cluster (hgxh200, srun job 11369), 6 runs. 13:35-15:04 on the GPU
+                (torch, ~27 steps/s, too slow: 12 processes queued on one GPU), killed and resumed
+                from the 100k checkpoint on the CPU (1 thread each); 6 physical cores, so from about
+                15:40 each run had its own core (E1/E2 cluster copies were killed, see CAVEATS).
+                Finished 08:12 .. 08:31 on 12-04; gpi.py ran right after.
+  Training eval every 50k (main.evaluate): control demons greedy from 100 fixed starts x 250 steps,
+                reward/step vs. a random policy from the same starts; prediction demons: |predicted -
+                Monte Carlo return| from the same starts (successor demons every 250k).
+                A rollout stops at the death trap and earns 0 for the remaining steps.
+  GPI eval      gpi.py on the 3M checkpoint, no learning, same 100 starts x 250 steps, per task:
+                  random         uniform random actions
+                  X alone        policy X greedy on its own control demon
+                  local demons   policy X greedy on sum_j w_j * (its demon for reward j), best X
+                  GPI            argmax_a max_X sum_j w_j * psi_Xj(s, a)
+                E1/E2: 8 tasks over 5 rewards (light, spin, avoid, velocity, bump).
+                E3/E4: those 8 + 10 tasks that also use charge, trap_saf, light-on-left,
+                wall-on-right, valet-park (weights in gpi.py TASKS).
+  Metric        task score = sum_j w_j * (reward j per step), mean over the 100 starts;
+                tables give mean ± sd over the 3 seeds.
+
+------------------------------------------------------------------------
+RESULTS 1: GPI, task score per step (mean ±sd over seeds 0-2)
+------------------------------------------------------------------------
+  "best skill alone" = the highest-scoring "X alone" row for that task (its name in brackets).
+  task                                   world         random            best skill alone   local demons            GPI
+  seek light safely                      E1        0.18 ±0.00           1.00 ±0.04 (seek)     1.00 ±0.04     0.86 ±0.01
+                                         E2        0.16 ±0.00           0.67 ±0.09 (seek)     0.67 ±0.09     0.69 ±0.03
+                                         E3        0.15 ±0.00           0.39 ±0.21 (seek)     0.39 ±0.21     0.66 ±0.04
+                                         E4        0.09 ±0.00           0.39 ±0.24 (seek)     0.39 ±0.24     0.59 ±0.02
+
+  hide from the light, avoid obstacles   E1        0.19 ±0.00          0.63 ±0.01 (avoid)     0.64 ±0.00     0.66 ±0.03
+                                         E2        0.20 ±0.00          0.63 ±0.00 (avoid)     0.63 ±0.01     0.63 ±0.01
+                                         E3        0.16 ±0.00          0.45 ±0.05 (avoid)     0.51 ±0.01     0.54 ±0.01
+                                         E4        0.12 ±0.00          0.35 ±0.04 (avoid)     0.44 ±0.02     0.46 ±0.03
+
+  move fast safely                       E1        0.45 ±0.00          0.86 ±0.01 (avoid)     0.86 ±0.01     0.91 ±0.01
+                                         E2        0.45 ±0.00          0.84 ±0.01 (avoid)     0.84 ±0.01     0.87 ±0.01
+                                         E3        0.39 ±0.00          0.68 ±0.02 (avoid)     0.68 ±0.02     0.78 ±0.05
+                                         E4        0.34 ±0.00          0.54 ±0.03 (avoid)     0.54 ±0.03     0.44 ±0.03
+
+  spin safely                            E1        0.10 ±0.00           0.72 ±0.00 (spin)     0.72 ±0.00     0.72 ±0.00
+                                         E2        0.10 ±0.00           0.72 ±0.00 (spin)     0.72 ±0.00     0.72 ±0.00
+                                         E3        0.09 ±0.00           0.70 ±0.00 (spin)     0.70 ±0.00     0.71 ±0.00
+                                         E4        0.04 ±0.00           0.67 ±0.00 (spin)     0.67 ±0.00     0.67 ±0.00
+
+  seek light, keep distance              E1        0.71 ±0.00           1.43 ±0.02 (seek)     1.46 ±0.02     1.36 ±0.02
+                                         E2        0.68 ±0.00           1.20 ±0.04 (seek)     1.36 ±0.04     1.23 ±0.06
+                                         E3        0.62 ±0.00           0.90 ±0.12 (seek)     1.16 ±0.05     1.17 ±0.04
+                                         E4        0.56 ±0.00           0.87 ±0.14 (seek)     1.14 ±0.09     1.07 ±0.06
+
+  seek light fast                        E1        0.26 ±0.00           1.05 ±0.03 (seek)     1.05 ±0.03     1.22 ±0.05
+                                         E2        0.24 ±0.00           0.90 ±0.03 (seek)     0.90 ±0.03     1.06 ±0.05
+                                         E3        0.23 ±0.00           0.72 ±0.03 (seek)     0.72 ±0.03     0.84 ±0.02
+                                         E4        0.22 ±0.00           0.73 ±0.04 (seek)     0.73 ±0.04     0.84 ±0.04
+
+  spin in the dark                       E1       -0.08 ±0.00           0.47 ±0.00 (spin)     0.35 ±0.03     0.48 ±0.00
+                                         E2       -0.06 ±0.00           0.46 ±0.00 (spin)     0.38 ±0.03     0.48 ±0.01
+                                         E3       -0.07 ±0.00           0.45 ±0.00 (spin)     0.38 ±0.04     0.48 ±0.00
+                                         E4       -0.05 ±0.00           0.47 ±0.00 (spin)     0.37 ±0.07     0.50 ±0.00
+
+  spin and avoid                         E1        0.63 ±0.00           1.07 ±0.00 (spin)     1.32 ±0.01     1.43 ±0.02
+                                         E2        0.62 ±0.00           1.08 ±0.00 (spin)     1.27 ±0.01     1.37 ±0.01
+                                         E3        0.55 ±0.00           1.05 ±0.00 (spin)     1.12 ±0.04     1.20 ±0.03
+                                         E4        0.50 ±0.00           1.03 ±0.01 (spin)     1.08 ±0.04     1.11 ±0.06
+
+  charge safely                          E3       -0.06 ±0.00          0.00 ±0.00 (avoid)    -0.17 ±0.08     0.10 ±0.02
+                                         E4       -0.09 ±0.00       -0.01 ±0.03 (charger)    -0.01 ±0.03     0.21 ±0.04
+
+  charge, avoid the trap                 E3        2.73 ±0.00     3.02 ±0.01 (valet-park)     3.01 ±0.01     3.02 ±0.02
+                                         E4        2.72 ±0.00     3.05 ±0.06 (valet-park)     2.93 ±0.13     2.92 ±0.14
+
+  sunbathe, avoid the trap               E3        2.95 ±0.00           3.67 ±0.02 (seek)     3.48 ±0.04     3.59 ±0.04
+                                         E4        2.90 ±0.00           3.68 ±0.04 (seek)     3.37 ±0.09     3.46 ±0.17
+
+  night owl                              E3       -0.23 ±0.00  0.03 ±0.03 (wall-on-right)    -0.05 ±0.00     0.03 ±0.02
+                                         E4       -0.21 ±0.00  0.03 ±0.00 (wall-on-right)    -0.05 ±0.01     0.04 ±0.02
+
+  courier                                E3        0.41 ±0.00          0.68 ±0.02 (avoid)     0.64 ±0.02     0.79 ±0.04
+                                         E4        0.37 ±0.00          0.54 ±0.03 (avoid)     0.64 ±0.07     0.53 ±0.01
+
+  pirouette on the charger               E3        0.18 ±0.00           0.70 ±0.00 (spin)     0.73 ±0.01     0.74 ±0.01
+                                         E4        0.19 ±0.00           0.71 ±0.00 (spin)     0.79 ±0.02     0.77 ±0.02
+
+  stealth charging                       E3       -0.25 ±0.00    -0.19 ±0.07 (valet-park)    -0.16 ±0.05     0.03 ±0.05
+                                         E4       -0.25 ±0.00       -0.07 ±0.04 (charger)    -0.01 ±0.03     0.13 ±0.06
+
+  circle the light safely                E3       -0.05 ±0.00  0.21 ±0.11 (light-on-left)     0.21 ±0.11     0.21 ±0.06
+                                         E4       -0.10 ±0.00  0.29 ±0.02 (light-on-left)     0.29 ±0.02     0.24 ±0.03
+
+  patrol the walls, avoid the trap       E3        2.73 ±0.00       2.98 ±0.02 (trap_saf)     2.98 ±0.01     2.98 ±0.01
+                                         E4        2.71 ±0.00           2.98 ±0.01 (seek)     2.91 ±0.04     2.88 ±0.06
+
+  park in the dark                       E3       -0.22 ±0.00    -0.06 ±0.03 (valet-park)     0.06 ±0.01     0.04 ±0.02
+                                         E4       -0.19 ±0.00        0.04 ±0.04 (charger)     0.13 ±0.03     0.12 ±0.05
+
+------------------------------------------------------------------------
+RESULTS 2: control demons at 3M, learned/random (learned/random reward per step), mean of seeds
+------------------------------------------------------------------------
+  control demon                               E1                    E2                    E3                    E4
+  seek-light                 4.09x (1.053/0.260)   3.44x (0.880/0.260)   3.27x (0.713/0.220)   3.25x (0.720/0.220)
+  spin                       3.86x (0.720/0.190)   3.86x (0.720/0.190)   4.34x (0.700/0.160)   4.32x (0.707/0.160)
+  avoid-obstacles            1.87x (0.847/0.450)   1.90x (0.820/0.430)   1.86x (0.650/0.350)   1.52x (0.527/0.350)
+  seek-charger                                 -                     -   4.38x (0.130/0.030)   6.86x (0.230/0.030)
+  trap_saf                                     -                     -   1.11x (0.973/0.870)   1.08x (0.950/0.880)
+  light-on-left                                -                     -  19.80x (0.053/0.000)  19.25x (0.050/0.000)
+  wall-on-right                                -                     -   7.02x (0.113/0.020)   5.44x (0.087/0.020)
+  valet-park                                   -                     -   5.10x (0.117/0.020)   7.61x (0.190/0.030)
+
+------------------------------------------------------------------------
+RESULTS 3: prediction demons at 3M, mean |predicted - actual return|, mean of seeds
+------------------------------------------------------------------------
+  prediction demon                    E1      E2      E3      E4
+  steps-to-obstacle                 3.69    3.56    3.30    4.04
+  steps-to-stop                     0.43    0.53    0.73    0.84
+  light-if-forward                  1.17    1.25    1.25    1.15
+  bump-soon                         0.59    0.71    0.75    0.79
+  seek-light | spin                 0.64    0.73    0.88    0.98
+  seek-light | avoid                2.24    3.22    3.46    2.99
+  seek-light | velocity             0.99    1.07    1.32    1.49
+  seek-light | bump                 1.28    2.05    2.60    2.21
+  spin | seek-light                 1.57    1.45    1.38    1.43
+  spin | avoid                      1.69    1.81    1.91    2.30
+  spin | velocity                   0.06    0.06    0.11    0.15
+  spin | bump                       0.08    0.08    0.22    0.67
+  avoid | seek-light                1.27    1.35    1.61    1.40
+  avoid | spin                      1.62    1.13    0.83    0.80
+  avoid | velocity                  1.47    1.03    0.96    1.13
+  avoid | bump                      0.35    0.47    0.25    0.71
+  seek-light | charge                  -       -    0.15    0.20
+  seek-light | trap_saf                -       -    1.02    0.80
+  spin | charge                        -       -    0.24    0.37
+  spin | trap_saf                      -       -    0.57    0.44
+  avoid | charge                       -       -    0.72    0.81
+  avoid | trap_saf                     -       -    1.95    2.18
+  seek-charger | light                 -       -    1.61    1.76
+  seek-charger | spin                  -       -    1.22    1.26
+  seek-charger | avoid                 -       -    2.31    2.11
+  seek-charger | velocity              -       -    0.82    1.02
+  seek-charger | bump                  -       -    1.56    1.46
+  seek-charger | trap_saf              -       -    0.78    0.96
+  trap_saf | light                     -       -    2.18    2.43
+  trap_saf | spin                      -       -    0.97    1.10
+  trap_saf | avoid                     -       -    2.86    4.69
+  trap_saf | velocity                  -       -    1.00    0.83
+  trap_saf | bump                      -       -    2.24    2.63
+  trap_saf | charge                    -       -    0.67    0.61
+  light-on-left | light                -       -    2.00    1.95
+  light-on-left | spin                 -       -    0.59    0.56
+  light-on-left | avoid                -       -    2.33    2.55
+  light-on-left | velocity             -       -    0.81    0.74
+  light-on-left | bump                 -       -    0.78    0.94
+  light-on-left | charge               -       -    0.56    0.83
+  light-on-left | trap_saf             -       -    1.86    1.67
+  wall-on-right | light                -       -    1.55    1.64
+  wall-on-right | spin                 -       -    0.59    0.55
+  wall-on-right | avoid                -       -    1.94    1.95
+  wall-on-right | velocity             -       -    1.37    1.22
+  wall-on-right | bump                 -       -    0.95    1.28
+  wall-on-right | charge               -       -    0.56    0.69
+  wall-on-right | trap_saf             -       -    1.48    1.47
+  valet-park | light                   -       -    1.66    1.53
+  valet-park | spin                    -       -    1.22    1.30
+  valet-park | avoid                   -       -    2.38    2.22
+  valet-park | velocity                -       -    0.81    0.89
+  valet-park | bump                    -       -    1.65    1.29
+  valet-park | charge                  -       -    4.23    4.55
+  valet-park | trap_saf                -       -    0.96    1.02
+  seek-light | light-on-left           -       -    0.11    0.11
+  seek-light | wall-on-right           -       -    0.53    0.52
+  seek-light | valet-park              -       -    0.07    0.10
+  spin | light-on-left                 -       -    0.01    0.01
+  spin | wall-on-right                 -       -    0.03    0.03
+  spin | valet-park                    -       -    0.21    0.29
+  avoid | light-on-left                -       -    0.09    0.07
+  avoid | wall-on-right                -       -    0.29    0.31
+  avoid | valet-park                   -       -    0.44    0.49
+  seek-charger | light-on-left         -       -    0.06    0.05
+  seek-charger | wall-on-right         -       -    0.31    0.32
+  seek-charger | valet-park            -       -    3.78    4.35
+  trap_saf | light-on-left             -       -    0.06    0.08
+  trap_saf | wall-on-right             -       -    0.31    0.31
+  trap_saf | valet-park                -       -    0.41    0.39
+  light-on-left | wall-on-right        -       -    0.22    0.23
+  light-on-left | valet-park           -       -    0.41    0.43
+  wall-on-right | light-on-left        -       -    0.15    0.14
+  wall-on-right | valet-park           -       -    0.34    0.41
+  valet-park | light-on-left           -       -    0.06    0.05
+  valet-park | wall-on-right           -       -    0.28    0.30
+
+------------------------------------------------------------------------
+CONCLUSIONS  (inference = not tested directly)
+------------------------------------------------------------------------
+  1. Same code, all worlds: every control demon beats random in every world and seed (table 2),
+     so nothing in the Horde had to change for a 4x larger floor, 5 pillars, zones or sliding pillars.
+  2. Pillars hurt goal-reaching skills most. Seek-light: 1.05 -> 0.88 -> 0.71 reward/step
+     E1 -> E2 -> E3; spin (no goal) stays at ~0.72. Inference: more pillars block the way to a light;
+     seek-light's own bump and avoid predictions also get worse (seek-light | bump 1.28 -> 2.05 -> 2.60).
+  3. GPI helps most where single skills are unstable. "seek light safely" in E3/E4: seek alone
+     0.39 ±0.21 / ±0.24 across seeds, GPI 0.66 ±0.04 / 0.59 ±0.02.
+  4. GPI's edge shrinks in E4 (sliding pillars): "move fast safely" GPI 0.44 vs avoid alone 0.54,
+     "courier" GPI 0.53 vs local demons 0.64. Inference: the robot cannot see the pillars move
+     (no velocity or history in its observation), so successor features averaged over pillar
+     positions are less accurate; e.g. trap_saf | avoid error 2.86 in E3 vs 4.69 in E4.
+     Test: the history-of-observations comparison planned for moving obstacles.
+  5. Ratios can mislead when the random baseline is near 0 or near 1:
+       light-on-left 19.8x: learned 0.053 vs random 0.000 reward/step (small in absolute terms)
+       trap_saf 1.1x: random already stays out of the trap 87% of steps (0.87 vs learned 0.97)
+     Tasks that weight trap_saf by 3 ("charge, avoid the trap", "sunbathe, ...", "patrol ...")
+     score ~3 for every method, so their differences are small next to that constant.
+  6. Zone skills: seek-charger is on the charger 13% (E3) / 23% (E4) of steps vs 3% for random.
+     Inference: E4 is higher because its pillar layout differs from E3's (not tested).
+  7. Learning GIFs (seed 0): each skill is shown from the evaluation start where it gained most
+     from 50k to 3M (replayed with the GIF's own simulator), next to the 100-start average, so the
+     start is chosen to show the skill working, not typical behaviour. Charger skills only succeed
+     from starts near the charger: per-start 3M scores (eval_per_start.npz) are > 0 on 16-17% of
+     starts in E3 and 23-37% in E4, while from those starts they sit on the charger (up to 1.00).
+     Inference: the robot only feels the charger when standing on it (binary floor switch, no
+     direction to it), and with gamma 0.95 (~20-step horizon) a charger 3-5 m away is invisible.
+
+------------------------------------------------------------------------
+CAVEATS
+------------------------------------------------------------------------
+  - E3/E4 were resumed once at 100k (GPU -> CPU, RESUME = True); RNG streams after a resume
+    differ from an uninterrupted run (seeded SEED + step), the learning itself is unchanged.
+  - E1/E2 were also started on the cluster and killed at 300k; those copies are NOT used here.
+    The E1/E2 results here are the separate, uninterrupted Mac runs.
+  - E0 is not in these tables: results/gpi_log.txt was made with older env code (sensor noise code
+    simplified since), so it is not directly comparable.
+  - 3 seeds give the ± values; the 100 evaluation starts are the same for every seed and method.
+  - Learning GIFs use seed 0 and a hand-picked (best-gain) start per skill: they show what a
+    skill can do, not averages; the panel titles give the 100-start averages.
+
+------------------------------------------------------------------------
+WHAT IT LED TO
+------------------------------------------------------------------------
+  - Moving obstacles with history (conclusion 4) is the next planned comparison.
+  - Previous E0 results: tests/gpi_successor_features/notes.txt.
+
+------------------------------------------------------------------------
+HOW TO REPRODUCE
+------------------------------------------------------------------------
+  One run (from an empty folder, results go to ./results):
+    WORLD=E3 SEED=0 OMP_NUM_THREADS=1 PYTHONPATH=<code2> python3 -u <code2>/main.py
+    WORLD=E3 SEED=0 PYTHONPATH=<code2> python3 -u <code2>/gpi.py
+  Tables (tables.md and the tables above):
+    python3 tests/world_ladder_E1_E4/tables.py tests/world_ladder_E1_E4 > tests/world_ladder_E1_E4/tables.md
+  Learning GIFs (need the theta_*.npy snapshots):
+    WORLD=E3 PYTHONPATH=. python3 docs/figures/learning_gif.py ../code2-runs/runs/E3/seed0
+
+------------------------------------------------------------------------
+FILES
+------------------------------------------------------------------------
+  notes.txt                 this file
+  tables.py, tables.md      script and its output: all tables above as markdown
+  E<k>/seed<s>/train_log.txt   training log, an evaluation every 50k (60 per run)
+  E<k>/seed<s>/gpi_log.txt     gpi.py output on the 3M checkpoint, every task and policy
+  E<k>/seed<s>/eval_per_start.npz   per-start control scores at each evaluation (t, scores)
+  learning_E3/<skill>.gif/.png, learning_E4/<skill>.gif/.png   one GIF per control demon (8 per
+                            world, seed 0) at 0, 50k, 250k, 500k, 1M, 2M, 3M steps, each from its
+                            best-gain start (conclusion 7); the .png is the last frame
+  Not copied (too large, 22-90 MB per run): checkpoint.npz and theta_<step>.npy stay in
+  ../code2-runs/runs/<world>/seed<s>/results/ (also on the cluster in ~/code2/runs/).

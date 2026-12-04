@@ -21,24 +21,23 @@ from main import CTRL_STEPS, EVAL_STARTS
 REWARDS = ["light", "spin", "avoid", "velocity", "bump"]
 NAMES = ["seek", "spin", "avoid"]
 if CHARGER:
-    REWARDS += ["charge", "trap_saf", "light-on-left", "wall-on-right", "valet-park"]
-    NAMES += ["charger", "trap_saf", "light-on-left", "wall-on-right", "valet-park"]
+    REWARDS += ["charge", "trap_saf", "light-on-left", "wall-on-right"]
+    NAMES += ["charger", "trap_saf", "light-on-left", "wall-on-right"]
 
-# demon index: row = policy followed, column = reward (all 8 x 10, as in the zone worlds)
+# demon index: row = policy followed, column = reward (all 7 x 9, as in the zone worlds)
 VALUE = np.array(
     [
-        [4, 7, 8, 9, 10, 24, 25, 63, 64, 65],
-        [11, 5, 12, 13, 14, 26, 27, 66, 67, 68],
-        [15, 16, 6, 17, 18, 28, 29, 69, 70, 71],
-        [30, 31, 32, 33, 34, 19, 35, 72, 73, 74],
-        [36, 37, 38, 39, 40, 41, 20, 75, 76, 77],
-        [42, 43, 44, 45, 46, 47, 48, 21, 78, 79],
-        [49, 50, 51, 52, 53, 54, 55, 80, 22, 81],
-        [56, 57, 58, 59, 60, 61, 62, 82, 83, 23],
+        [4, 7, 8, 9, 10, 23, 24, 55, 56],
+        [11, 5, 12, 13, 14, 25, 26, 57, 58],
+        [15, 16, 6, 17, 18, 27, 28, 59, 60],
+        [29, 30, 31, 32, 33, 19, 34, 61, 62],
+        [35, 36, 37, 38, 39, 40, 20, 63, 64],
+        [41, 42, 43, 44, 45, 46, 47, 21, 65],
+        [48, 49, 50, 51, 52, 53, 54, 66, 22],
     ]
 )
 # each policy's own reward: VALUE[i, OWN[i]] is its control demon
-OWN = [0, 1, 2, 5, 6, 7, 8, 9]
+OWN = [0, 1, 2, 5, 6, 7, 8]
 # keep only the rows and columns this world has
 VALUE, OWN = VALUE[: len(NAMES), : len(REWARDS)], OWN[: len(NAMES)]
 
@@ -64,11 +63,10 @@ if CHARGER:
         "pirouette on the charger": [0, 1, 0, 0, 0, 1, 0],
         "stealth charging": [-1, 0, 0, 0, -1, 1, 0],  # charge, unlit, no bumps
     }
-    # tasks with the last three skills' rewards; light-on-left is about 10x smaller than the others
-    TASKS |= {  # ..., light-on-left, wall-on-right, valet-park
-        "circle the light safely": [0, 0, 0, 0, -2, 0, 0, 10, 0, 0],
-        "patrol the walls, avoid the trap": [0, 0, 0, 0, 0, 0, 3, 0, 1, 0],
-        "park in the dark": [-1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    # tasks with the last two skills' rewards; light-on-left is about 10x smaller than the others
+    TASKS |= {  # ..., light-on-left, wall-on-right
+        "circle the light safely": [0, 0, 0, 0, -2, 0, 0, 10, 0],
+        "patrol the walls, avoid the trap": [0, 0, 0, 0, 0, 0, 3, 0, 1],
     }
     # every task gets 0 for the rewards it does not name
     TASKS = {task: w + [0] * (len(REWARDS) - len(w)) for task, w in TASKS.items()}

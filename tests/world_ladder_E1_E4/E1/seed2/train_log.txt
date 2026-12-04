@@ -1,0 +1,1044 @@
+
+steps 50,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.59      10.00       3.69
+  steps-to-stop                       4.62       4.88       0.38
+  light-if-forward                    5.46       5.20       1.45
+  bump-soon                           2.01       2.15       0.64
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.44       0.26             1.70x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.70       0.45             1.54x
+  max|theta| per demon: 2.45 0.907 1.45 0.523 1.29 1.3 1.31 0.494 0.654 0.248 0.622 0.701 0.784 0.0969 0.135 0.815 0.53 0.217 0.157
+saved checkpoint -> results/checkpoint.npz
+
+steps 100,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.91       9.87       3.57
+  steps-to-stop                       4.58       5.06       0.57
+  light-if-forward                    4.94       5.20       1.34
+  bump-soon                           1.93       2.15       0.64
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.72       0.26             2.80x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.69       0.45             1.52x
+  max|theta| per demon: 2.46 0.949 1.58 0.519 1.74 1.69 1.77 0.508 0.795 0.211 0.793 0.892 1.01 0.0889 0.127 1.04 0.568 0.264 0.141
+saved checkpoint -> results/checkpoint.npz
+
+steps 150,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.60       9.85       3.65
+  steps-to-stop                       4.49       4.88       0.43
+  light-if-forward                    5.31       5.21       1.26
+  bump-soon                           2.33       2.15       0.61
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.52       0.26             2.02x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.73       0.45             1.62x
+  max|theta| per demon: 2.43 0.957 1.78 0.631 2 1.97 2.05 0.563 0.851 0.231 0.831 1.07 1.13 0.0968 0.129 1.18 0.625 0.279 0.149
+saved checkpoint -> results/checkpoint.npz
+
+steps 200,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.99       9.90       3.77
+  steps-to-stop                       4.52       5.06       0.57
+  light-if-forward                    4.39       5.20       1.35
+  bump-soon                           1.99       2.15       0.65
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.61       0.26             2.38x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.78       0.45             1.73x
+  max|theta| per demon: 2.58 0.964 1.86 0.574 2.21 2.16 2.28 0.58 0.845 0.273 0.853 1.19 1.22 0.108 0.136 1.26 0.631 0.315 0.154
+saved checkpoint -> results/checkpoint.npz
+
+steps 250,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.05       9.82       3.81
+  steps-to-stop                       4.69       4.97       0.37
+  light-if-forward                    5.32       5.20       1.26
+  bump-soon                           2.07       2.15       0.63
+  seek-light | spin                   2.52       3.23       0.89
+  seek-light | avoid                  3.90       5.76       3.11
+  seek-light | velocity               0.99       1.15       0.78
+  seek-light | bump                   2.48       1.74       1.72
+  spin | seek-light                   4.38       4.99       1.86
+  spin | avoid                        6.14       6.88       2.95
+  spin | velocity                     0.01       0.01       0.07
+  spin | bump                         0.03       0.07       0.10
+  avoid | seek-light                  4.36       4.85       0.91
+  avoid | spin                        2.53       3.58       1.23
+  avoid | velocity                    1.06       1.67       1.73
+  avoid | bump                       -0.02       0.05       0.14
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.76       0.26             2.97x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.81       0.45             1.79x
+  max|theta| per demon: 2.45 1 2.04 0.567 2.34 2.3 2.43 0.601 0.817 0.191 0.811 1.29 1.29 0.108 0.143 1.32 0.651 0.327 0.161
+saved checkpoint -> results/checkpoint.npz
+
+steps 300,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.75       9.84       3.35
+  steps-to-stop                       4.60       4.84       0.45
+  light-if-forward                    5.35       5.21       1.18
+  bump-soon                           1.94       2.15       0.63
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.61       0.26             2.38x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.80       0.45             1.77x
+  max|theta| per demon: 2.48 0.971 2.13 0.561 2.5 2.42 2.53 0.606 0.79 0.203 0.813 1.35 1.33 0.114 0.148 1.37 0.663 0.346 0.165
+saved checkpoint -> results/checkpoint.npz
+
+steps 350,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.15       9.89       3.83
+  steps-to-stop                       4.71       5.10       0.49
+  light-if-forward                    4.61       5.21       1.26
+  bump-soon                           2.17       2.15       0.61
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.57       0.26             2.23x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.82       0.45             1.82x
+  max|theta| per demon: 2.53 0.986 2.09 0.6 2.55 2.5 2.64 0.622 0.8 0.188 0.77 1.39 1.39 0.127 0.146 1.39 0.686 0.382 0.172
+saved checkpoint -> results/checkpoint.npz
+
+steps 400,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.93       9.89       3.76
+  steps-to-stop                       4.61       4.94       0.43
+  light-if-forward                    4.47       5.21       1.33
+  bump-soon                           2.30       2.15       0.66
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.86       0.26             3.34x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.85x
+  max|theta| per demon: 2.45 0.971 2.13 0.592 2.68 2.58 2.7 0.624 0.813 0.233 0.79 1.45 1.42 0.128 0.133 1.41 0.684 0.405 0.171
+saved checkpoint -> results/checkpoint.npz
+
+steps 450,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.16       9.84       4.15
+  steps-to-stop                       4.58       5.00       0.48
+  light-if-forward                    5.65       5.21       1.24
+  bump-soon                           2.36       2.15       0.65
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.62       0.26             2.41x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.82       0.45             1.81x
+  max|theta| per demon: 2.71 0.976 2.33 0.629 2.82 2.64 2.77 0.623 0.813 0.253 0.802 1.52 1.44 0.134 0.141 1.48 0.682 0.391 0.175
+saved checkpoint -> results/checkpoint.npz
+
+steps 500,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.57       9.84       3.58
+  steps-to-stop                       4.56       4.97       0.61
+  light-if-forward                    5.19       5.21       1.22
+  bump-soon                           2.20       2.15       0.58
+  seek-light | spin                   2.56       2.54       0.76
+  seek-light | avoid                  4.48       4.67       3.49
+  seek-light | velocity               1.62       1.43       0.75
+  seek-light | bump                   2.33       2.16       1.76
+  spin | seek-light                   4.88       5.03       1.80
+  spin | avoid                        6.76       6.97       2.59
+  spin | velocity                     0.01       0.01       0.07
+  spin | bump                         0.05       0.04       0.08
+  avoid | seek-light                  4.38       4.65       0.73
+  avoid | spin                        2.57       2.30       0.60
+  avoid | velocity                    1.56       1.59       1.73
+  avoid | bump                       -0.13       0.04       0.17
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.67       0.26             2.60x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.82       0.45             1.81x
+  max|theta| per demon: 2.76 0.985 2.3 0.593 2.93 2.7 2.83 0.652 0.826 0.305 0.805 1.57 1.48 0.132 0.136 1.5 0.68 0.409 0.172
+saved checkpoint -> results/checkpoint.npz
+
+steps 550,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.54       9.85       3.77
+  steps-to-stop                       4.55       4.88       0.44
+  light-if-forward                    5.09       5.21       1.19
+  bump-soon                           2.12       2.15       0.65
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.85       0.26             3.32x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.83       0.45             1.84x
+  max|theta| per demon: 3.03 0.985 2.34 0.575 3.04 2.74 2.88 0.643 0.871 0.304 0.823 1.6 1.49 0.131 0.134 1.52 0.673 0.409 0.176
+saved checkpoint -> results/checkpoint.npz
+
+steps 600,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.58       9.84       4.06
+  steps-to-stop                       4.81       5.00       0.34
+  light-if-forward                    4.98       5.21       1.15
+  bump-soon                           2.21       2.15       0.62
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.99       0.26             3.84x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.83       0.45             1.84x
+  max|theta| per demon: 3.2 0.996 2.36 0.57 3.1 2.78 2.92 0.647 0.895 0.307 0.791 1.62 1.54 0.138 0.144 1.52 0.686 0.428 0.19
+saved checkpoint -> results/checkpoint.npz
+
+steps 650,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.86       9.84       4.22
+  steps-to-stop                       4.60       5.12       0.70
+  light-if-forward                    5.08       5.21       1.18
+  bump-soon                           2.18       2.15       0.65
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.84       0.26             3.27x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.86       0.45             1.89x
+  max|theta| per demon: 3.07 0.997 2.38 0.563 3.17 2.82 2.93 0.654 0.919 0.351 0.754 1.64 1.56 0.138 0.141 1.55 0.698 0.428 0.18
+saved checkpoint -> results/checkpoint.npz
+
+steps 700,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.92       9.87       3.81
+  steps-to-stop                       4.70       4.94       0.36
+  light-if-forward                    5.01       5.21       1.20
+  bump-soon                           2.05       2.15       0.64
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.65       0.26             2.53x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.83       0.45             1.84x
+  max|theta| per demon: 2.98 0.988 2.44 0.565 3.22 2.85 2.98 0.665 0.926 0.367 0.762 1.68 1.55 0.139 0.145 1.59 0.685 0.446 0.179
+saved checkpoint -> results/checkpoint.npz
+
+steps 750,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.84       9.85       3.93
+  steps-to-stop                       4.65       4.94       0.37
+  light-if-forward                    5.40       5.20       1.16
+  bump-soon                           2.25       2.15       0.62
+  seek-light | spin                   2.61       2.67       0.72
+  seek-light | avoid                  5.46       7.54       3.11
+  seek-light | velocity               2.34       1.80       0.92
+  seek-light | bump                   1.99       1.45       1.72
+  spin | seek-light                   4.85       5.07       1.74
+  spin | avoid                        6.96       6.97       2.47
+  spin | velocity                     0.02       0.01       0.06
+  spin | bump                         0.04       0.02       0.06
+  avoid | seek-light                  4.36       4.70       0.78
+  avoid | spin                        2.48       3.48       1.04
+  avoid | velocity                    1.75       1.56       1.36
+  avoid | bump                       -0.15       0.01       0.17
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.82       0.26             3.17x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.87x
+  max|theta| per demon: 3.33 1.02 2.46 0.61 3.3 2.88 3 0.654 0.941 0.393 0.774 1.69 1.55 0.137 0.143 1.6 0.677 0.438 0.176
+saved checkpoint -> results/checkpoint.npz
+
+steps 800,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.35       9.85       3.58
+  steps-to-stop                       4.81       5.19       0.54
+  light-if-forward                    5.52       5.21       1.18
+  bump-soon                           2.08       2.15       0.63
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.80       0.26             3.10x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.85x
+  max|theta| per demon: 3.31 1.02 2.54 0.584 3.37 2.9 3.03 0.682 0.973 0.427 0.761 1.73 1.57 0.134 0.141 1.62 0.678 0.444 0.174
+saved checkpoint -> results/checkpoint.npz
+
+steps 850,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.14       9.85       3.73
+  steps-to-stop                       4.63       5.10       0.56
+  light-if-forward                    5.07       5.20       1.15
+  bump-soon                           1.93       2.15       0.69
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.89       0.26             3.48x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.27 1 2.45 0.576 3.38 2.92 3.07 0.677 0.985 0.41 0.743 1.73 1.58 0.135 0.143 1.62 0.677 0.448 0.18
+saved checkpoint -> results/checkpoint.npz
+
+steps 900,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.78       9.85       4.07
+  steps-to-stop                       4.68       4.94       0.38
+  light-if-forward                    5.67       5.21       1.23
+  bump-soon                           2.15       2.15       0.64
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.89       0.26             3.45x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.86x
+  max|theta| per demon: 3.34 1.04 2.51 0.583 3.44 2.94 3.09 0.685 0.99 0.437 0.73 1.75 1.59 0.138 0.142 1.63 0.676 0.447 0.18
+saved checkpoint -> results/checkpoint.npz
+
+steps 950,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.18       9.85       3.75
+  steps-to-stop                       4.66       4.97       0.40
+  light-if-forward                    4.66       5.20       1.26
+  bump-soon                           2.31       2.15       0.64
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.91       0.26             3.54x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.41 1.05 2.47 0.602 3.5 2.96 3.1 0.688 1.01 0.425 0.726 1.79 1.58 0.149 0.15 1.69 0.682 0.48 0.188
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,000,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.15       9.84       3.73
+  steps-to-stop                       4.85       5.03       0.39
+  light-if-forward                    5.04       5.20       1.19
+  bump-soon                           2.25       2.15       0.62
+  seek-light | spin                   2.85       3.25       0.63
+  seek-light | avoid                  5.77       7.46       3.06
+  seek-light | velocity               2.65       2.35       0.88
+  seek-light | bump                   1.83       0.93       1.71
+  spin | seek-light                   4.97       5.03       1.69
+  spin | avoid                        7.12       6.98       2.33
+  spin | velocity                     0.02       0.01       0.06
+  spin | bump                         0.04       0.02       0.06
+  avoid | seek-light                  4.19       4.89       0.95
+  avoid | spin                        2.43       3.88       1.45
+  avoid | velocity                    1.75       1.79       1.30
+  avoid | bump                       -0.15       0.02       0.19
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   1.02       0.26             3.96x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.44 1.08 2.5 0.627 3.53 2.98 3.12 0.702 1.02 0.423 0.727 1.81 1.59 0.149 0.145 1.66 0.667 0.494 0.186
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,050,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  11.22      10.00       3.62
+  steps-to-stop                       4.56       5.06       0.58
+  light-if-forward                    5.22       5.20       1.16
+  bump-soon                           2.02       2.15       0.62
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.90       0.26             3.49x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.87 1.13 2.56 0.574 3.58 3 3.15 0.698 1.02 0.443 0.715 1.81 1.59 0.144 0.154 1.69 0.668 0.511 0.186
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,100,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.04       9.87       3.53
+  steps-to-stop                       4.80       5.09       0.42
+  light-if-forward                    5.00       5.21       1.14
+  bump-soon                           2.10       2.15       0.62
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.98       0.26             3.81x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.87x
+  max|theta| per demon: 3.47 1.06 2.55 0.595 3.61 3.01 3.16 0.709 1.03 0.452 0.704 1.83 1.61 0.148 0.147 1.71 0.666 0.492 0.186
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,150,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.05       9.87       3.55
+  steps-to-stop                       4.78       5.10       0.60
+  light-if-forward                    5.06       5.21       1.14
+  bump-soon                           2.17       2.15       0.61
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.89       0.26             3.46x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.72 1.12 2.53 0.603 3.69 3.02 3.18 0.692 1.02 0.44 0.704 1.86 1.61 0.144 0.153 1.71 0.669 0.515 0.185
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,200,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.86       9.87       3.59
+  steps-to-stop                       4.76       5.03       0.35
+  light-if-forward                    5.17       5.21       1.15
+  bump-soon                           2.16       2.15       0.64
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.85       0.26             3.31x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.62 1.08 2.58 0.584 3.7 3.04 3.21 0.715 1.04 0.436 0.677 1.88 1.61 0.152 0.154 1.72 0.665 0.509 0.192
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,250,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.84       9.84       4.06
+  steps-to-stop                       4.69       5.03       0.52
+  light-if-forward                    5.35       5.20       1.19
+  bump-soon                           2.07       2.15       0.61
+  seek-light | spin                   2.81       3.76       1.02
+  seek-light | avoid                  6.16       6.33       2.54
+  seek-light | velocity               2.77       1.58       1.24
+  seek-light | bump                   1.56       1.49       1.25
+  spin | seek-light                   5.09       4.99       1.70
+  spin | avoid                        7.15       7.04       2.17
+  spin | velocity                     0.02       0.01       0.06
+  spin | bump                         0.03       0.03       0.08
+  avoid | seek-light                  4.21       4.76       0.92
+  avoid | spin                        2.37       3.03       0.75
+  avoid | velocity                    1.90       1.30       1.38
+  avoid | bump                       -0.22       0.02       0.24
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.90       0.26             3.51x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.83       0.45             1.84x
+  max|theta| per demon: 3.72 1.14 2.63 0.568 3.78 3.05 3.21 0.706 1.07 0.441 0.664 1.91 1.6 0.145 0.152 1.75 0.664 0.509 0.183
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,300,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.69      10.02       3.54
+  steps-to-stop                       4.68       5.10       0.54
+  light-if-forward                    5.43       5.21       1.20
+  bump-soon                           2.10       2.15       0.61
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.96       0.26             3.74x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.89x
+  max|theta| per demon: 3.86 1.1 2.56 0.593 3.81 3.06 3.24 0.708 1.06 0.438 0.666 1.9 1.63 0.153 0.151 1.74 0.669 0.491 0.192
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,350,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  15.38       9.84       7.05
+  steps-to-stop                       4.69       5.03       0.43
+  light-if-forward                    4.92       5.20       1.18
+  bump-soon                           2.03       2.15       0.63
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.95       0.26             3.68x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.86       0.45             1.89x
+  max|theta| per demon: 3.8 1.09 2.58 0.582 3.85 3.07 3.24 0.713 1.08 0.447 0.672 1.92 1.61 0.152 0.151 1.75 0.652 0.505 0.181
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,400,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.40       9.85       3.74
+  steps-to-stop                       4.63       4.84       0.46
+  light-if-forward                    5.71       5.20       1.24
+  bump-soon                           2.33       2.15       0.68
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.93       0.26             3.60x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.85x
+  max|theta| per demon: 3.77 1.08 2.68 0.59 3.89 3.07 3.24 0.72 1.06 0.436 0.667 1.95 1.6 0.156 0.156 1.78 0.654 0.518 0.195
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,450,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.72       9.85       3.73
+  steps-to-stop                       4.70       4.81       0.30
+  light-if-forward                    4.62       5.21       1.23
+  bump-soon                           2.27       2.15       0.62
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.96       0.26             3.74x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.86x
+  max|theta| per demon: 3.45 1.04 2.61 0.602 3.92 3.09 3.27 0.732 1.09 0.44 0.646 1.96 1.62 0.148 0.152 1.79 0.656 0.509 0.184
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,500,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.63       9.85       3.95
+  steps-to-stop                       4.30       4.94       0.72
+  light-if-forward                    4.59       5.21       1.22
+  bump-soon                           2.55       2.15       0.75
+  seek-light | spin                   2.96       4.25       1.29
+  seek-light | avoid                  6.28       8.59       2.56
+  seek-light | velocity               2.81       2.19       0.85
+  seek-light | bump                   1.67       0.61       1.52
+  spin | seek-light                   5.08       4.95       1.57
+  spin | avoid                        7.11       6.97       2.11
+  spin | velocity                     0.02       0.01       0.06
+  spin | bump                         0.03       0.04       0.07
+  avoid | seek-light                  3.96       4.76       1.04
+  avoid | spin                        2.30       3.85       1.54
+  avoid | velocity                    1.96       1.80       1.14
+  avoid | bump                       -0.20       0.02       0.23
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.95       0.26             3.70x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.86       0.45             1.89x
+  max|theta| per demon: 3.59 1.08 2.56 0.645 3.93 3.09 3.29 0.737 1.08 0.433 0.655 1.96 1.61 0.153 0.154 1.78 0.653 0.513 0.191
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,550,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.37       9.84       3.66
+  steps-to-stop                       4.88       5.10       0.52
+  light-if-forward                    5.28       5.20       1.13
+  bump-soon                           2.35       2.15       0.66
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.96       0.26             3.73x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.85x
+  max|theta| per demon: 3.94 1.12 2.62 0.598 3.99 3.1 3.3 0.744 1.11 0.442 0.636 1.98 1.62 0.152 0.161 1.81 0.663 0.526 0.188
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,600,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.14       9.84       3.56
+  steps-to-stop                       4.70       5.00       0.36
+  light-if-forward                    4.87       5.20       1.20
+  bump-soon                           2.15       2.15       0.62
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.98       0.26             3.80x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.89x
+  max|theta| per demon: 3.76 1.1 2.58 0.589 4.01 3.1 3.31 0.744 1.1 0.432 0.637 1.98 1.6 0.162 0.159 1.8 0.656 0.524 0.191
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,650,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.43       9.82       3.72
+  steps-to-stop                       4.65       5.03       0.47
+  light-if-forward                    5.02       5.21       1.18
+  bump-soon                           2.20       2.15       0.65
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.94       0.26             3.65x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.89x
+  max|theta| per demon: 3.62 1.08 2.64 0.612 4.04 3.11 3.32 0.744 1.12 0.448 0.644 1.98 1.62 0.159 0.158 1.81 0.661 0.538 0.194
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,700,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.70       9.87       3.95
+  steps-to-stop                       4.74       5.10       0.38
+  light-if-forward                    5.22       5.21       1.13
+  bump-soon                           2.39       2.15       0.68
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.93       0.26             3.62x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.89x
+  max|theta| per demon: 3.57 1.16 2.69 0.631 4.07 3.12 3.35 0.758 1.13 0.438 0.623 1.99 1.63 0.167 0.16 1.81 0.656 0.535 0.202
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,750,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.39      10.02       3.63
+  steps-to-stop                       4.76       5.16       0.46
+  light-if-forward                    5.10       5.21       1.14
+  bump-soon                           2.12       2.15       0.60
+  seek-light | spin                   2.90       3.19       0.64
+  seek-light | avoid                  6.42       8.08       2.32
+  seek-light | velocity               2.99       2.19       1.06
+  seek-light | bump                   1.58       0.84       1.27
+  spin | seek-light                   5.09       5.05       1.64
+  spin | avoid                        7.36       7.11       2.03
+  spin | velocity                     0.02      -0.00       0.06
+  spin | bump                         0.03       0.02       0.05
+  avoid | seek-light                  3.91       4.78       1.07
+  avoid | spin                        2.32       3.02       0.76
+  avoid | velocity                    2.09       1.96       1.10
+  avoid | bump                       -0.25       0.01       0.27
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   1.02       0.26             3.95x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.89x
+  max|theta| per demon: 4.03 1.19 2.67 0.596 4.11 3.13 3.34 0.744 1.12 0.444 0.633 2.02 1.65 0.161 0.166 1.81 0.663 0.542 0.2
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,800,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.78       9.85       3.66
+  steps-to-stop                       4.62       4.81       0.42
+  light-if-forward                    5.08       5.21       1.12
+  bump-soon                           2.06       2.15       0.61
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.97       0.26             3.77x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.85x
+  max|theta| per demon: 4.3 1.24 2.64 0.571 4.12 3.13 3.37 0.758 1.17 0.443 0.603 2.03 1.66 0.163 0.173 1.82 0.647 0.524 0.205
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,850,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   6.19       9.84       4.67
+  steps-to-stop                       4.61       4.94       0.51
+  light-if-forward                    5.01       5.21       1.18
+  bump-soon                           2.82       2.15       0.93
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.86       0.26             3.36x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.86x
+  max|theta| per demon: 3.78 1.12 2.67 0.677 4.15 3.14 3.36 0.755 1.14 0.416 0.601 2.04 1.65 0.157 0.164 1.85 0.649 0.531 0.201
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,900,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.98       9.87       3.73
+  steps-to-stop                       4.86       4.94       0.21
+  light-if-forward                    4.38       5.21       1.33
+  bump-soon                           2.41       2.15       0.73
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.99       0.26             3.85x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.87x
+  max|theta| per demon: 4.13 1.24 2.6 0.602 4.17 3.14 3.36 0.767 1.15 0.415 0.612 2.04 1.66 0.162 0.169 1.85 0.653 0.531 0.205
+saved checkpoint -> results/checkpoint.npz
+
+steps 1,950,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.80       9.89       4.16
+  steps-to-stop                       4.78       4.97       0.36
+  light-if-forward                    5.30       5.20       1.17
+  bump-soon                           2.24       2.15       0.66
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.98       0.26             3.82x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 4.01 1.24 2.66 0.627 4.2 3.14 3.38 0.761 1.14 0.4 0.619 2.05 1.68 0.171 0.176 1.87 0.642 0.549 0.213
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,000,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.01       9.87       3.94
+  steps-to-stop                       4.70       5.26       0.64
+  light-if-forward                    5.31       5.21       1.15
+  bump-soon                           2.18       2.15       0.66
+  seek-light | spin                   3.02       3.68       0.78
+  seek-light | avoid                  6.40       7.68       2.54
+  seek-light | velocity               2.88       2.05       1.02
+  seek-light | bump                   1.56       0.69       1.21
+  spin | seek-light                   5.14       5.04       1.64
+  spin | avoid                        7.31       6.96       1.92
+  spin | velocity                     0.01       0.01       0.05
+  spin | bump                         0.04       0.03       0.07
+  avoid | seek-light                  4.06       4.72       0.93
+  avoid | spin                        2.19       3.33       1.14
+  avoid | velocity                    2.11       1.98       1.15
+  avoid | bump                       -0.30       0.04       0.34
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.94       0.26             3.64x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 4.03 1.23 2.7 0.624 4.24 3.15 3.4 0.755 1.13 0.412 0.601 2.06 1.64 0.173 0.175 1.9 0.633 0.57 0.211
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,050,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.28       9.87       3.59
+  steps-to-stop                       4.78       5.06       0.37
+  light-if-forward                    4.99       5.21       1.17
+  bump-soon                           1.91       2.15       0.66
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.99       0.26             3.84x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.86       0.45             1.89x
+  max|theta| per demon: 4.24 1.28 2.67 0.546 4.28 3.15 3.42 0.759 1.18 0.422 0.583 2.07 1.65 0.18 0.182 1.91 0.636 0.588 0.222
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,100,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.07       9.84       3.77
+  steps-to-stop                       4.84       5.00       0.38
+  light-if-forward                    4.80       5.21       1.14
+  bump-soon                           2.26       2.15       0.61
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   1.00       0.26             3.89x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.83       0.45             1.84x
+  max|theta| per demon: 4.13 1.26 2.67 0.625 4.28 3.16 3.42 0.767 1.2 0.416 0.561 2.09 1.64 0.178 0.186 1.9 0.637 0.576 0.219
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,150,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.24       9.98       3.73
+  steps-to-stop                       4.65       4.94       0.50
+  light-if-forward                    5.77       5.21       1.26
+  bump-soon                           2.09       2.15       0.63
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.98       0.26             3.79x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.86       0.45             1.89x
+  max|theta| per demon: 4.12 1.27 2.71 0.609 4.3 3.16 3.42 0.767 1.2 0.415 0.571 2.09 1.64 0.187 0.18 1.9 0.634 0.563 0.227
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,200,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.07       9.85       3.49
+  steps-to-stop                       4.59       4.94       0.46
+  light-if-forward                    5.27       5.21       1.12
+  bump-soon                           1.89       2.15       0.67
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.94       0.26             3.67x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.86       0.45             1.89x
+  max|theta| per demon: 4.14 1.24 2.69 0.579 4.33 3.17 3.44 0.773 1.18 0.418 0.58 2.08 1.65 0.176 0.187 1.88 0.637 0.591 0.213
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,250,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.87       9.85       3.61
+  steps-to-stop                       4.94       5.13       0.37
+  light-if-forward                    5.17       5.21       1.15
+  bump-soon                           2.03       2.15       0.62
+  seek-light | spin                   3.07       3.10       0.57
+  seek-light | avoid                  6.66       7.21       1.93
+  seek-light | velocity               2.94       1.95       1.15
+  seek-light | bump                   1.44       0.81       1.04
+  spin | seek-light                   5.05       5.02       1.55
+  spin | avoid                        7.29       6.95       1.86
+  spin | velocity                     0.02       0.01       0.05
+  spin | bump                         0.04       0.05       0.09
+  avoid | seek-light                  3.80       4.96       1.30
+  avoid | spin                        2.15       3.69       1.54
+  avoid | velocity                    2.33       1.96       1.06
+  avoid | bump                       -0.27       0.01       0.28
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.97       0.26             3.77x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.8 1.19 2.71 0.575 4.37 3.17 3.44 0.782 1.19 0.415 0.576 2.1 1.64 0.183 0.18 1.9 0.628 0.57 0.221
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,300,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.57       9.82       3.61
+  steps-to-stop                       4.72       5.13       0.51
+  light-if-forward                    4.95       5.21       1.15
+  bump-soon                           2.27       2.15       0.61
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.97       0.26             3.79x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.91 1.19 2.7 0.602 4.4 3.18 3.44 0.774 1.18 0.413 0.576 2.12 1.63 0.184 0.179 1.9 0.623 0.566 0.218
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,350,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.31       9.87       3.56
+  steps-to-stop                       4.83       4.91       0.34
+  light-if-forward                    4.89       5.21       1.11
+  bump-soon                           2.11       2.15       0.63
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.94       0.26             3.67x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.86       0.45             1.89x
+  max|theta| per demon: 4.06 1.23 2.7 0.58 4.43 3.18 3.45 0.782 1.19 0.436 0.559 2.12 1.64 0.182 0.182 1.9 0.625 0.572 0.217
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,400,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.87       9.85       3.65
+  steps-to-stop                       4.75       5.06       0.50
+  light-if-forward                    4.77       5.21       1.22
+  bump-soon                           2.27       2.15       0.58
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.94       0.26             3.65x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.86       0.45             1.89x
+  max|theta| per demon: 4.06 1.23 2.63 0.631 4.45 3.18 3.47 0.785 1.22 0.42 0.549 2.12 1.64 0.186 0.184 1.89 0.625 0.566 0.219
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,450,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.89       9.85       3.85
+  steps-to-stop                       4.81       4.97       0.29
+  light-if-forward                    4.97       5.20       1.20
+  bump-soon                           2.41       2.15       0.67
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   1.02       0.26             3.98x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.86x
+  max|theta| per demon: 4.16 1.28 2.7 0.653 4.47 3.19 3.47 0.788 1.2 0.405 0.539 2.14 1.63 0.18 0.187 1.91 0.625 0.588 0.219
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,500,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.82       9.82       3.44
+  steps-to-stop                       4.77       4.94       0.31
+  light-if-forward                    5.58       5.20       1.19
+  bump-soon                           2.13       2.15       0.61
+  seek-light | spin                   3.05       3.59       0.83
+  seek-light | avoid                  6.86       8.01       2.31
+  seek-light | velocity               3.09       1.95       1.21
+  seek-light | bump                   1.29       0.84       1.01
+  spin | seek-light                   5.10       5.05       1.58
+  spin | avoid                        7.36       7.14       1.74
+  spin | velocity                     0.01       0.01       0.05
+  spin | bump                         0.04       0.02       0.06
+  avoid | seek-light                  3.83       4.83       1.11
+  avoid | spin                        2.03       3.60       1.57
+  avoid | velocity                    2.41       1.43       1.52
+  avoid | bump                       -0.30       0.02       0.32
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.98       0.26             3.83x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.87x
+  max|theta| per demon: 4.57 1.36 2.74 0.609 4.51 3.19 3.49 0.791 1.24 0.422 0.534 2.14 1.64 0.179 0.192 1.92 0.615 0.598 0.216
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,550,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.49       9.89       3.86
+  steps-to-stop                       4.71       4.91       0.29
+  light-if-forward                    4.75       5.20       1.13
+  bump-soon                           2.20       2.15       0.62
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   1.01       0.26             3.92x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 4.36 1.33 2.68 0.613 4.5 3.2 3.48 0.799 1.24 0.418 0.53 2.14 1.63 0.178 0.193 1.92 0.611 0.603 0.219
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,600,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   7.12       9.85       4.52
+  steps-to-stop                       4.76       4.88       0.34
+  light-if-forward                    5.17       5.20       1.16
+  bump-soon                           2.29       2.15       0.70
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.96       0.26             3.73x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 4.32 1.35 2.72 0.633 4.54 3.2 3.49 0.799 1.25 0.435 0.538 2.15 1.64 0.182 0.196 1.93 0.619 0.583 0.22
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,650,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  11.91       9.85       3.87
+  steps-to-stop                       4.75       5.00       0.41
+  light-if-forward                    5.05       5.20       1.17
+  bump-soon                           1.82       2.15       0.66
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.97       0.26             3.79x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 3.98 1.24 2.68 0.556 4.55 3.2 3.49 0.797 1.26 0.423 0.527 2.16 1.63 0.18 0.185 1.93 0.616 0.579 0.215
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,700,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  10.10       9.85       3.72
+  steps-to-stop                       4.79       5.00       0.35
+  light-if-forward                    4.73       5.21       1.19
+  bump-soon                           2.06       2.15       0.62
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.97       0.26             3.77x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 4.19 1.27 2.68 0.57 4.55 3.2 3.5 0.799 1.27 0.415 0.521 2.17 1.65 0.177 0.186 1.95 0.628 0.579 0.219
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,750,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.78       9.87       3.84
+  steps-to-stop                       4.67       5.00       0.41
+  light-if-forward                    4.39       5.20       1.28
+  bump-soon                           2.17       2.15       0.63
+  seek-light | spin                   3.14       3.90       0.78
+  seek-light | avoid                  7.15       8.49       2.47
+  seek-light | velocity               3.12       2.13       1.12
+  seek-light | bump                   1.26       0.29       1.06
+  spin | seek-light                   5.03       4.99       1.54
+  spin | avoid                        7.34       7.03       1.70
+  spin | velocity                     0.02      -0.00       0.05
+  spin | bump                         0.04       0.02       0.07
+  avoid | seek-light                  3.68       4.96       1.49
+  avoid | spin                        2.12       3.48       1.36
+  avoid | velocity                    2.35       1.48       1.38
+  avoid | bump                       -0.30       0.03       0.33
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.95       0.26             3.70x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 4.21 1.27 2.64 0.605 4.54 3.21 3.51 0.809 1.26 0.414 0.512 2.17 1.65 0.184 0.19 1.93 0.627 0.562 0.222
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,800,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.94       9.87       3.40
+  steps-to-stop                       4.51       4.91       0.59
+  light-if-forward                    4.81       5.21       1.19
+  bump-soon                           2.17       2.15       0.59
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.95       0.26             3.69x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.87x
+  max|theta| per demon: 4.34 1.28 2.67 0.585 4.59 3.21 3.5 0.807 1.24 0.423 0.515 2.18 1.64 0.189 0.195 1.93 0.619 0.563 0.225
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,850,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.08       9.87       3.63
+  steps-to-stop                       4.65       5.12       0.52
+  light-if-forward                    5.56       5.21       1.20
+  bump-soon                           2.44       2.15       0.68
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.94       0.26             3.67x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.89x
+  max|theta| per demon: 4.44 1.31 2.76 0.606 4.61 3.21 3.5 0.796 1.24 0.407 0.524 2.2 1.64 0.192 0.198 1.96 0.616 0.58 0.232
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,900,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                  11.00       9.97       3.64
+  steps-to-stop                       4.80       4.84       0.35
+  light-if-forward                    5.49       5.21       1.17
+  bump-soon                           1.81       2.15       0.70
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.99       0.26             3.83x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.85x
+  max|theta| per demon: 4.58 1.35 2.69 0.577 4.61 3.22 3.52 0.807 1.28 0.411 0.499 2.21 1.65 0.2 0.199 1.95 0.612 0.568 0.248
+saved checkpoint -> results/checkpoint.npz
+
+steps 2,950,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   9.00       9.84       3.58
+  steps-to-stop                       4.71       5.03       0.37
+  light-if-forward                    5.36       5.21       1.14
+  bump-soon                           2.23       2.15       0.59
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   0.96       0.26             3.75x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.84       0.45             1.85x
+  max|theta| per demon: 4.22 1.29 2.69 0.604 4.65 3.22 3.53 0.8 1.25 0.395 0.512 2.2 1.65 0.193 0.192 1.96 0.612 0.587 0.24
+saved checkpoint -> results/checkpoint.npz
+
+steps 3,000,000 | friction 0.41
+PREDICTION demons: the demon's prediction vs. the return actually observed
+  demon                          predicted     actual  avg error
+  steps-to-obstacle                   8.28       9.87       3.78
+  steps-to-stop                       4.75       5.06       0.46
+  light-if-forward                    5.35       5.21       1.12
+  bump-soon                           2.18       2.15       0.60
+  seek-light | spin                   3.10       3.63       0.68
+  seek-light | avoid                  7.14       8.20       2.38
+  seek-light | velocity               3.00       2.15       1.01
+  seek-light | bump                   1.28       0.56       1.21
+  spin | seek-light                   5.05       5.01       1.52
+  spin | avoid                        7.11       6.96       1.64
+  spin | velocity                     0.01      -0.00       0.05
+  spin | bump                         0.04       0.04       0.08
+  avoid | seek-light                  3.78       4.93       1.36
+  avoid | spin                        2.09       3.76       1.67
+  avoid | velocity                    2.19       1.66       1.38
+  avoid | bump                       -0.35       0.01       0.36
+CONTROL demons: reward per step, learned greedy policy vs. random policy
+  demon                            learned     random    learned/random
+  seek-light [ctrl]                   1.09       0.26             4.25x
+  spin [ctrl]                         0.72       0.19             3.86x
+  avoid-obstacles [ctrl]              0.85       0.45             1.88x
+  max|theta| per demon: 4.66 1.35 2.7 0.591 4.65 3.22 3.52 0.81 1.27 0.42 0.505 2.21 1.6 0.187 0.197 1.99 0.618 0.58 0.226
+saved checkpoint -> results/checkpoint.npz

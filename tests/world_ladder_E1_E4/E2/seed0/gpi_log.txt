@@ -1,0 +1,73 @@
+checkpoint step 3,000,000 | 100 starts x 250 steps
+
+TASK seek light safely: weights {'light': 1.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': -2.0}
+  policy                    task         light          spin         avoid      velocity          bump   (per step)
+  random                   0.156         0.238         0.181         0.443         0.003         0.041
+  seek alone               0.746         0.887         0.079         0.345         0.014         0.070
+  spin alone               0.253         0.253         0.717         0.369        -0.000         0.000
+  avoid alone              0.194         0.194         0.208         0.831         0.027         0.000
+  local demons             0.746         0.887         0.079         0.345         0.014         0.070
+  GPI                      0.714         0.714         0.071         0.567         0.014         0.000
+
+TASK hide from the light, avoid obstacles: weights {'light': -1.0, 'spin': 0.0, 'avoid': 1.0, 'velocity': 0.0, 'bump': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump   (per step)
+  random                   0.205         0.238         0.181         0.443         0.003         0.041
+  seek alone              -0.541         0.887         0.079         0.345         0.014         0.070
+  spin alone               0.116         0.253         0.717         0.369        -0.000         0.000
+  avoid alone              0.637         0.194         0.208         0.831         0.027         0.000
+  local demons             0.623         0.065         0.117         0.689         0.012         0.001
+  GPI                      0.650         0.090         0.208         0.740         0.010         0.004
+
+TASK move fast safely: weights {'light': 0.0, 'spin': 0.0, 'avoid': 1.0, 'velocity': 1.0, 'bump': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump   (per step)
+  random                   0.446         0.238         0.181         0.443         0.003         0.041
+  seek alone               0.359         0.887         0.079         0.345         0.014         0.070
+  spin alone               0.369         0.253         0.717         0.369        -0.000         0.000
+  avoid alone              0.858         0.194         0.208         0.831         0.027         0.000
+  local demons             0.858         0.194         0.208         0.831         0.027         0.000
+  GPI                      0.882         0.208         0.212         0.836         0.046         0.000
+
+TASK spin safely: weights {'light': 0.0, 'spin': 1.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': -2.0}
+  policy                    task         light          spin         avoid      velocity          bump   (per step)
+  random                   0.099         0.238         0.181         0.443         0.003         0.041
+  seek alone              -0.062         0.887         0.079         0.345         0.014         0.070
+  spin alone               0.717         0.253         0.717         0.369        -0.000         0.000
+  avoid alone              0.208         0.194         0.208         0.831         0.027         0.000
+  local demons             0.717         0.253         0.717         0.369        -0.000         0.000
+  GPI                      0.717         0.254         0.717         0.369        -0.000         0.000
+
+TASK seek light, keep distance: weights {'light': 1.0, 'spin': 0.0, 'avoid': 1.0, 'velocity': 0.0, 'bump': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump   (per step)
+  random                   0.682         0.238         0.181         0.443         0.003         0.041
+  seek alone               1.232         0.887         0.079         0.345         0.014         0.070
+  spin alone               0.622         0.253         0.717         0.369        -0.000         0.000
+  avoid alone              1.025         0.194         0.208         0.831         0.027         0.000
+  local demons             1.338         0.727         0.144         0.611         0.013         0.008
+  GPI                      1.183         0.502         0.034         0.681         0.012         0.000
+
+TASK seek light fast: weights {'light': 1.0, 'spin': 0.0, 'avoid': 0.0, 'velocity': 1.0, 'bump': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump   (per step)
+  random                   0.241         0.238         0.181         0.443         0.003         0.041
+  seek alone               0.900         0.887         0.079         0.345         0.014         0.070
+  spin alone               0.253         0.253         0.717         0.369        -0.000         0.000
+  avoid alone              0.221         0.194         0.208         0.831         0.027         0.000
+  local demons             0.900         0.887         0.079         0.345         0.014         0.070
+  GPI                      1.125         1.103         0.095         0.406         0.022         0.064
+
+TASK spin in the dark: weights {'light': -1.0, 'spin': 1.0, 'avoid': 0.0, 'velocity': 0.0, 'bump': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump   (per step)
+  random                  -0.057         0.238         0.181         0.443         0.003         0.041
+  seek alone              -0.808         0.887         0.079         0.345         0.014         0.070
+  spin alone               0.464         0.253         0.717         0.369        -0.000         0.000
+  avoid alone              0.014         0.194         0.208         0.831         0.027         0.000
+  local demons             0.345         0.093         0.437         0.344         0.016         0.048
+  GPI                      0.473         0.213         0.686         0.336         0.010         0.018
+
+TASK spin and avoid: weights {'light': 0.0, 'spin': 1.0, 'avoid': 1.0, 'velocity': 0.0, 'bump': 0.0}
+  policy                    task         light          spin         avoid      velocity          bump   (per step)
+  random                   0.624         0.238         0.181         0.443         0.003         0.041
+  seek alone               0.424         0.887         0.079         0.345         0.014         0.070
+  spin alone               1.085         0.253         0.717         0.369        -0.000         0.000
+  avoid alone              1.039         0.194         0.208         0.831         0.027         0.000
+  local demons             1.277         0.238         0.696         0.581         0.009         0.002
+  GPI                      1.366         0.210         0.653         0.713        -0.002         0.001
